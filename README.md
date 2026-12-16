@@ -3,24 +3,27 @@ Guida interattiva su identità digitale, SPID e CIE, per capire a chi consegniam
 **Sito:** <https://bratticothomas.github.io/Identit-Digitale/>
 
 ## Scelte comunicative (Educazione Civica)
-- **Target:** utente medio e lettori anziani, da smartphone, tablet o PC.
+- **Target e tono:** utente medio e lettori anziani; linguaggio semplice, su telefono, tablet e PC.
 - **Messaggio:** consapevolezza su dati personali, privacy e controllo online.
-- **Stile:** tono accessibile, interfaccia ispirata ai computer dei primi anni 2000, 4 temi e testo ridimensionabile.
+- **Stile:** computer dei primi anni 2000, con 4 temi e testo ridimensionabile.
 
-## Struttura del sito
-1. **Inizio** (Prima/Oggi) → 2. **Come funziona** (sicurezza, SPID, CIE) → 3. **Pro e Contro** (3 + 3)
-→ **Legge n. 215** (approfondimento) → 4. **Si dice che…** (3 schede) → 5. **Da ricordare** (3 regole)
+## Struttura e interazioni
+- **Percorso:** Inizio → Come funziona → Pro e Contro → Legge n. 215 → Si dice che… → Da ricordare.
+- **Navigazione:** finestre da ridurre, ingrandire o chiudere; "Scopri di più" apre il menu in stile Whistler.
 
 ## Pipeline GitHub Actions (TPSIT)
-A ogni push su `main` parte `pages-publish.yaml`; se uno step fallisce, i successivi non vengono eseguiti:
-1. `actions/checkout@v4`: scarica il repository; senza i file non si può controllare né pubblicare.
-2. `Check for leftover Lorem ipsum`: cerca "Lorem ipsum" nei file HTML; se lo trova blocca il deploy di testo provvisorio.
-3. `actions/upload-pages-artifact@v4`: impacchetta `identitDigitale/`; senza artefatto non c'è nulla da pubblicare.
-4. `actions/deploy-pages@v4`: pubblica su GitHub Pages; se fallisce, la nuova versione non va online.
+A ogni push su `main`, `pages-publish.yaml` esegue in ordine; un errore ferma il deploy (salvo il punto 9):
+1. `checkout`: scarica il repository, senza cui non si può controllare nulla.
+2. `Lorem ipsum`: blocca i testi segnaposto rimasti nei file HTML.
+3. `Check Image`: blocca le immagini `.webp` troppo pesanti (limite 500 KB).
+4. `Reduction size of HTML`: `html-minifier-terser` fallisce se non riesce a leggere l'HTML (non salva il risultato).
+5. `Validate CSS`: `csstree-validator` blocca errori in `style.css`.
+6. `Check index.html` e `non-empty`: la pagina principale deve esistere e non essere vuota.
+7. `List files`: elenca nel log i file da pubblicare.
+8. `Check page title`: richiede il tag `<title>`.
+9. `lychee`: segnala i link rotti ma non blocca (`fail: false`).
+10. `upload-pages-artifact` e `deploy-pages`: impacchettano `identitDigitale/` e la pubblicano.
 
 ## Uso dell'IA
 **Strumenti:** Gemini, Google Antigravity, Claude Code.
-**Prompt principali (sintesi):**
-- Progettare un'interfaccia in stile primi anni 2000.
-- Inserire contenuti verificati.
-- Eseguire l'audit di accessibilità e la validazione HTML.
+**Prompt principali:** interfaccia in stile primi anni 2000, contenuti verificati, audit di accessibilità e validazione HTML.

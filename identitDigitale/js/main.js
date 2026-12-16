@@ -164,6 +164,49 @@ document.addEventListener('DOMContentLoaded', () => {
     };
   };
 
+  // ---- Icona principale del menu: segue la voce puntata, in dissolvenza ----
+  const iconStack = document.getElementById('whistler-icon-stack');
+  const menuIcons = new Map();
+
+  if (startMenu && iconStack) {
+    menuIcons.set(null, iconStack.querySelector('.whistler-logo'));
+    startMenu.querySelectorAll('.whistler-option').forEach((option) => {
+      const source = option.querySelector('.whistler-option-icon svg');
+      if (!source) {
+        return;
+      }
+      const icon = source.cloneNode(true);
+      icon.setAttribute('class', 'whistler-logo');
+      icon.setAttribute('stroke-width', '1.4');
+      iconStack.appendChild(icon);
+      menuIcons.set(option, icon);
+    });
+  }
+
+  const showMenuIcon = (option) => {
+    const next = menuIcons.get(option) || menuIcons.get(null);
+    menuIcons.forEach((icon) => icon.classList.toggle('is-active', icon === next));
+  };
+
+  if (startMenu) {
+    const optionsList = startMenu.querySelector('.whistler-options');
+    menuIcons.forEach((icon, option) => {
+      if (!option) {
+        return;
+      }
+      option.addEventListener('pointerenter', () => showMenuIcon(option));
+      // solo il focus da tastiera: quello automatico all'apertura lascia il logo
+      option.addEventListener('focus', () => {
+        if (option.matches(':focus-visible')) {
+          showMenuIcon(option);
+        }
+      });
+    });
+    if (optionsList) {
+      optionsList.addEventListener('pointerleave', () => showMenuIcon(null));
+    }
+  }
+
   const closeStartMenu = (restoreFocus = true) => {
     if (!startMenu || !startIsOpen) {
       return;
@@ -225,6 +268,7 @@ document.addEventListener('DOMContentLoaded', () => {
     window.clearTimeout(startCloseTimer);
     startIsOpen = true;
     startMenu.hidden = false;
+    showMenuIcon(null);
     syncBodyScrollLock();
     if (startToggle) {
       startToggle.setAttribute('aria-expanded', 'true');

@@ -995,11 +995,23 @@ html[data-theme="high-contrast"] .reading-progress-fill {
   text-align: center;
 }
 
+/* Le icone stanno una sopra l'altra e si scambiano in dissolvenza incrociata */
+.whistler-icon-stack {
+  display: grid;
+  margin-bottom: 0.5rem;
+}
+
 .whistler-logo {
+  grid-area: 1 / 1;
   width: clamp(56px, 10vw, 112px);
   height: auto;
-  margin-bottom: 0.5rem;
   filter: drop-shadow(2px 3px 3px rgba(0, 0, 0, 0.4));
+  opacity: 0;
+  transition: opacity 0.35s linear;
+}
+
+.whistler-logo.is-active {
+  opacity: 1;
 }
 
 .whistler-title {
@@ -1055,6 +1067,7 @@ button.whistler-option:active:not(:disabled) {
   border-radius: 8px;
   box-shadow: none;
   transform: none;
+  transition: opacity 0.2s linear;
 }
 
 /* Come nella schermata di accesso: le voci non puntate si attenuano */
