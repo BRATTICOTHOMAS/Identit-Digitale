@@ -13,43 +13,42 @@ jobs:
     environment:
      name: Identit-Digitale
     steps:
-      #Checkout del branch su cui si opera
+
           - uses: actions/checkout@v4
-      #Controllo LOREM-IPSUM
-          - name: Check for leftover Lorem ipsum #Controllo LOREM-IPSUM
+
+          - name: Check for leftover Lorem ipsum 
             run: |
                 if grep -rn -e "Lorem ipsum" --include="*.html" .; then
                   echo "Errore: trovato 'Lorem ipsum' in qualche file HTML!"
                   exit 1
                 fi
                 echo "Tutto pulito, nessun Lorem ipsum trovato."
-      #CONTROLLO PESO IMMAGINI
+
           - name: Check Image
             run: test -z "$(find . -name '*.webp' -size +500k)"
-      #COMPRESSIONE HTML DA CARICARE
+
           - name: Reduction size of HTML
             run: npx html-minifier-terser ./**/*.html --collapse-whitespace --remove-comments
-      #CONTROLLO FUNZIONAMENTO CSS
+
           - name: Validate CSS
             run: npx csstree-validator ./identitDigitale/css/style.css
-      #CONTROLLO ESISTENZA INDEX
+
           - name: Check index.html
             run: test -f ./identitDigitale/index.html
-      #CONTROLLO COMPLETEZZA FILE INDEX E ANNESSI
+
           - name: Check non-empty main files
             run: test -s ./identitDigitale/index.html
-      #MOSTRA LA LISTA DEI FILE / DIR DI CUI FARE DEPLOY
+
           - name: List files
             run: ls -la
-      #CONTROLLA SE ESISTE IL TAG TITLE IN INDEX
+
           - name: Check page title
             run: grep -qi "<title>" ./identitDigitale/index.html
-      #CONTROLLO DEGLI URL
+
           - uses: lycheeverse/lychee-action@v2
-      #UPLOAD DEI FILE
+
           - uses: actions/upload-pages-artifact@v4
             with:
               path: ./identitDigitale
 
-      #DEPLOY SU GITHUB-PAGES
           - uses: actions/deploy-pages@v4
