@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="it" data-theme="luna-blue">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="L'identità digitale è un insieme di dati associati in maniera univoca ad un individuo sotto profilo digitale.">
+  <title>La Chiave Digitale — Guida a SPID, CIE e Social</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Salta al contenuto principale</a>
+
+  <header id="site-header" class="xp-taskbar">
+    <div class="xp-taskbar-inner">
+      <button id="start-toggle" class="xp-start-btn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="start-menu" aria-label="SCOPRI DI PIÙ" title="SCOPRI DI PIÙ">
+        <span class="xp-start-label">SCOPRI DI PIÙ</span>
+      </button>
+
+      <nav class="xp-taskbar-nav" aria-label="Navigazione sezioni">
+        <ul id="taskbar-tabs" class="xp-taskbar-tabs">
+          <li>
+            <a href="#hero" data-section="hero" aria-label="Inizio" title="Inizio">
+              <svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6h-5v6H4a1 1 0 0 1-1-1v-9.5z"></path>
+              </svg>
+              <span class="nav-label">Inizio</span>
+            </a>
+          </li>
+          <li>
+            <a href="#timeline" data-section="timeline" aria-label="Come funziona" title="Come funziona">
+              <svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="6" cy="6" r="2.5"></circle>
+                <circle cx="6" cy="12" r="2.5"></circle>
+                <circle cx="6" cy="18" r="2.5"></circle>
+                <line x1="11" y1="6" x2="20" y2="6"></line>
+                <line x1="11" y1="12" x2="20" y2="12"></line>
+                <line x1="11" y1="18" x2="20" y2="18"></line>
+              </svg>
+              <span class="nav-label">Come funziona</span>
+            </a>
+          </li>
+          <li>
+            <a href="#comparison" data-section="comparison" aria-label="Pro e Contro" title="Pro e Contro">
+              <svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3v18M7 21h10M4 7h16"></path>
+                <path d="M5 7l-2.5 6h5L5 7zM19 7l-2.5 6h5L19 7z"></path>
+              </svg>
+              <span class="nav-label">Pro e Contro</span>
+            </a>
+          </li>
+          <li>
+            <a href="#myths" data-section="myths" aria-label="Si dice che" title="Si dice che">
+              <svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 14a2 2 0 0 1-2 2H8l-5 4V6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v8z"></path>
+                <path d="M10.5 8.5a2 2 0 0 1 3.5 1.3c0 1.3-2 1.7-2 2.7"></path>
+                <circle cx="12" cy="14.5" r="0.6" fill="currentColor"></circle>
+              </svg>
+              <span class="nav-label">Si dice che</span>
+            </a>
+          </li>
+          <li>
+            <a href="#takeaways" data-section="takeaways" aria-label="Da ricordare" title="Da ricordare">
+              <svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2L4 6v6c0 5 3.5 9.2 8 10.8 4.5-1.6 8-5.8 8-10.8V6l-8-4z"></path>
+                <path d="M9 12l2 2 4-4"></path>
+              </svg>
+              <span class="nav-label">Da ricordare</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="xp-systray">
+        <button id="settings-toggle" class="xp-tray-btn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="settings-dialog" aria-label="Impostazioni" title="Impostazioni">
+          <svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.08a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+          <span class="nav-label">Impostazioni</span>
+        </button>
+      </div>
+    </div>
+    <div id="reading-progress-bar" class="reading-progress-bar" aria-hidden="true">
+      <div id="reading-progress-fill" class="reading-progress-fill"></div>
+    </div>
+  </header>
+
+  <div id="start-menu" class="whistler-menu" role="dialog" aria-modal="true" aria-labelledby="start-menu-title" hidden>
+    <div class="whistler-header">
+      <div class="whistler-brand">
+        <svg width="24" height="24" viewBox="0 0 24 24" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2L4 6v6c0 5 3.5 9.2 8 10.8 4.5-1.6 8-5.8 8-10.8V6l-8-4z"></path>
+          <circle cx="11" cy="11" r="2.5"></circle>
+          <path d="M13.5 11H17v2"></path>
+        </svg>
+        <h2 id="start-menu-title" class="whistler-title">La Chiave Digitale — Menu</h2>
+      </div>
+      <button id="start-close" class="xp-btn whistler-close-btn" type="button" aria-label="Chiudi Menu">Chiudi ×</button>
+    </div>
+
+    <div class="whistler-stage">
+      <div class="whistler-bg-stage" aria-hidden="true">
+        <div class="whistler-bg-icon is-active" data-preview-icon="hero">
+          <svg viewBox="0 0 120 120" preserveAspectRatio="xMidYMid meet" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M60 12L22 28v28c0 24 16 44 38 52 22-8 38-28 38-52V28L60 12z"></path>
+            <circle cx="52" cy="56" r="11"></circle>
+            <path d="M63 56h18v9M74 56v6"></path>
+          </svg>
+        </div>
+        <div class="whistler-bg-icon" data-preview-icon="timeline">
+          <svg viewBox="0 0 120 120" preserveAspectRatio="xMidYMid meet" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="34" y1="22" x2="34" y2="98"></line>
+            <circle cx="34" cy="28" r="10" fill="currentColor"></circle>
+            <circle cx="34" cy="60" r="10" fill="currentColor"></circle>
+            <circle cx="34" cy="92" r="10" fill="currentColor"></circle>
+            <rect x="56" y="20" width="46" height="16" rx="4"></rect>
+            <rect x="56" y="52" width="46" height="16" rx="4"></rect>
+            <rect x="56" y="84" width="46" height="16" rx="4"></rect>
+          </svg>
+        </div>
+        <div class="whistler-bg-icon" data-preview-icon="comparison">
+          <svg viewBox="0 0 120 120" preserveAspectRatio="xMidYMid meet" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M60 18v80M36 98h48M24 38h72"></path>
+            <path d="M24 38l-12 28h24L24 38zM96 38l-12 28h24L96 38z"></path>
+            <path d="M12 66a12 12 0 0 0 24 0M84 66a12 12 0 0 0 24 0"></path>
+          </svg>
+        </div>
+        <div class="whistler-bg-icon" data-preview-icon="law-focus">
+          <svg viewBox="0 0 120 120" preserveAspectRatio="xMidYMid meet" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M30 16h44l20 20v68H30V16z"></path>
+            <path d="M74 16v20h20"></path>
+            <line x1="44" y1="54" x2="78" y2="54"></line>
+            <line x1="44" y1="70" x2="78" y2="70"></line>
+            <line x1="44" y1="86" x2="66" y2="86"></line>
+          </svg>
+        </div>
+        <div class="whistler-bg-icon" data-preview-icon="myths">
+          <svg viewBox="0 0 120 120" preserveAspectRatio="xMidYMid meet" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M44 82h32M48 94h24"></path>
+            <path d="M42 74c-8-7-12-17-12-27a30 30 0 1 1 60 0c0 10-4 20-12 27H42z"></path>
+            <path d="M52 44a8 8 0 0 1 16 0c0 6-8 8-8 14"></path>
+            <circle cx="60" cy="66" r="2" fill="currentColor"></circle>
+          </svg>
+        </div>
+        <div class="whistler-bg-icon" data-preview-icon="takeaways">
+          <svg viewBox="0 0 120 120" preserveAspectRatio="xMidYMid meet" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="24" y="18" width="72" height="84" rx="8"></rect>
+            <path d="M38 42l7 7 13-13M38 64l7 7 13-13M38 86l7 7 13-13"></path>
+            <line x1="66" y1="44" x2="84" y2="44"></line>
+            <line x1="66" y1="66" x2="84" y2="66"></line>
+            <line x1="66" y1="88" x2="84" y2="88"></line>
+          </svg>
+        </div>
+        <div class="whistler-bg-icon" data-preview-icon="settings">
+          <svg viewBox="0 0 120 120" preserveAspectRatio="xMidYMid meet" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="18" y="20" width="84" height="58" rx="6"></rect>
+            <path d="M42 96h36M60 78v18"></path>
+            <circle cx="60" cy="49" r="12"></circle>
+            <path d="M60 32v5M60 61v5M43 49h5M72 49h5"></path>
+          </svg>
+        </div>
+        <p id="whistler-preview-label" class="whistler-preview-label">Inizio · La tua firma digitale</p>
+      </div>
+
+      <div class="whistler-divider" aria-hidden="true"></div>
+
+      <nav class="whistler-options-wrap" aria-label="Menu Start rapido">
+        <ul class="whistler-options">
+          <li>
+            <a class="whistler-option" href="#hero" data-section="hero" data-preview="hero" data-preview-text="Inizio · La tua firma digitale">
+              <span class="whistler-option-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" preserveAspectRatio="xMidYMid meet" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2L4 6v6c0 5 3.5 9.2 8 10.8 4.5-1.6 8-5.8 8-10.8V6l-8-4z"></path>
+                </svg>
+              </span>
+              <span class="whistler-option-text">
+                <strong>Inizio</strong>
+                <small>Cos'è l'identità digitale e confronto Prima/Oggi</small>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a class="whistler-option" href="#timeline" data-section="timeline" data-preview="timeline" data-preview-text="Come funziona · SPID, CIE e livelli">
+              <span class="whistler-option-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" preserveAspectRatio="xMidYMid meet" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="6" cy="6" r="2.5"></circle>
+                  <circle cx="6" cy="12" r="2.5"></circle>
+                  <circle cx="6" cy="18" r="2.5"></circle>
+                  <line x1="11" y1="6" x2="20" y2="6"></line>
+                  <line x1="11" y1="12" x2="20" y2="12"></line>
+                  <line x1="11" y1="18" x2="20" y2="18"></line>
+                </svg>
+              </span>
+              <span class="whistler-option-text">
+                <strong>Come funziona</strong>
+                <small>Livelli di sicurezza, SPID e CIE passo dopo passo</small>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a class="whistler-option" href="#comparison" data-section="comparison" data-preview="comparison" data-preview-text="Pro e Contro · Comodità e rischi">
+              <span class="whistler-option-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" preserveAspectRatio="xMidYMid meet" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 3v18M5 7h14M7 21h10"></path>
+                </svg>
+              </span>
+              <span class="whistler-option-text">
+                <strong>Pro e Contro</strong>
+                <small>Vantaggi e attenzioni sull'uso dei dati</small>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a class="whistler-option" href="#law-focus" data-section="law-focus" data-preview="law-focus" data-preview-text="Approfondimento · Legge n. 215">
+              <span class="whistler-option-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" preserveAspectRatio="xMidYMid meet" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M6 2h9l5 5v15H6V2z"></path>
+                  <path d="M15 2v5h5"></path>
+                </svg>
+              </span>
+              <span class="whistler-option-text">
+                <strong>Legge n. 215</strong>
+                <small>Il caso normativo e i contenuti online</small>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a class="whistler-option" href="#myths" data-section="myths" data-preview="myths" data-preview-text="Si dice che · Com'è davvero">
+              <span class="whistler-option-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" preserveAspectRatio="xMidYMid meet" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="10" r="6"></circle>
+                  <path d="M9 19h6"></path>
+                </svg>
+              </span>
+              <span class="whistler-option-text">
+                <strong>Si dice che…</strong>
+                <small>Schede interattive tra dubbi e realtà</small>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a class="whistler-option" href="#takeaways" data-section="takeaways" data-preview="takeaways" data-preview-text="Da ricordare · Tre regole d'oro">
+              <span class="whistler-option-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" preserveAspectRatio="xMidYMid meet" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="4" y="3" width="16" height="18" rx="2"></rect>
+                  <path d="M8 9l2 2 4-4M8 15h8"></path>
+                </svg>
+              </span>
+              <span class="whistler-option-text">
+                <strong>Tre cose da ricordare</strong>
+                <small>Riepilogo finale prima del prossimo clic</small>
+              </span>
+            </a>
+          </li>
+          <li>
+            <button id="start-open-settings" class="whistler-option whistler-option-btn" type="button" data-preview="settings" data-preview-text="Impostazioni · Schermo e Testo">
+              <span class="whistler-option-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" preserveAspectRatio="xMidYMid meet" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+                  <path d="M8 21h8M12 17v4"></path>
+                </svg>
+              </span>
+              <span class="whistler-option-text">
+                <strong>Impostazioni · Schermo e Testo</strong>
+                <small>Cambia tema Windows XP e dimensione carattere</small>
+              </span>
+            </button>
+          </li>
+        </ul>
+      </nav>
+    </div>
+
+    <div class="whistler-footer">
+      <p class="whistler-footer-hint">Passa su una voce per l'anteprima o premi Esc per chiudere</p>
+    </div>
+  </div>
+
+  <div id="settings-backdrop" class="xp-dialog-backdrop" hidden>
+    <div id="settings-dialog" class="xp-window xp-dialog" role="dialog" aria-modal="true" aria-labelledby="settings-dialog-title">
+      <div class="xp-window-titlebar">
+        <span class="xp-window-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" preserveAspectRatio="xMidYMid meet" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+            <path d="M8 21h8M12 17v4"></path>
+          </svg>
+        </span>
+        <h2 id="settings-dialog-title" class="xp-window-title">Impostazioni · Schermo e Testo</h2>
+        <div class="xp-window-controls">
+          <button id="settings-close" class="xp-win-btn xp-win-btn-close" type="button" aria-label="Chiudi Impostazioni">×</button>
+        </div>
+      </div>
+
+      <div class="xp-window-body">
+        <div class="xp-setting-group">
+          <h3 class="xp-setting-heading">Dimensione del testo</h3>
+          <p class="xp-setting-desc">Ingrandisci o riduci i caratteri dell'intera guida.</p>
+          <div class="xp-font-controls" role="group" aria-label="Dimensione del testo">
+            <button id="font-decrease" class="xp-btn xp-font-btn" type="button" aria-label="Riduci dimensione del testo">A-</button>
+            <span id="font-size-value" class="xp-font-badge">100%</span>
+            <button id="font-increase" class="xp-btn xp-font-btn" type="button" aria-label="Aumenta dimensione del testo">A+</button>
+            <span id="font-size-status" class="sr-only" aria-live="polite"></span>
+          </div>
+        </div>
+
+        <div class="xp-setting-group">
+          <h3 class="xp-setting-heading">Tema Windows XP</h3>
+          <p class="xp-setting-desc">Scegli l'aspetto delle finestre e i colori di lettura.</p>
+          <div class="theme-grid" role="group" aria-label="Seleziona tema Windows XP">
+            <button class="xp-btn theme-option" type="button" data-theme-choice="luna-blue" aria-pressed="true">
+              <span class="xp-swatch xp-swatch-luna" aria-hidden="true"></span>
+              <span>Luna Blu</span>
+            </button>
+            <button class="xp-btn theme-option" type="button" data-theme-choice="olive-green" aria-pressed="false">
+              <span class="xp-swatch xp-swatch-olive" aria-hidden="true"></span>
+              <span>Verde Oliva</span>
+            </button>
+            <button class="xp-btn theme-option" type="button" data-theme-choice="silver" aria-pressed="false">
+              <span class="xp-swatch xp-swatch-silver" aria-hidden="true"></span>
+              <span>Argento</span>
+            </button>
+            <button class="xp-btn theme-option" type="button" data-theme-choice="high-contrast" aria-pressed="false">
+              <span class="xp-swatch xp-swatch-hc" aria-hidden="true"></span>
+              <span>Alto Contrasto</span>
+            </button>
+          </div>
+          <span id="theme-status" class="sr-only" aria-live="polite"></span>
+        </div>
+
+        <div class="xp-dialog-footer">
+          <button id="settings-close-footer" class="xp-btn" type="button">Chiudi</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main id="main-content" tabindex="-1">
+    <section id="hero" class="band band-petrol" aria-labelledby="hero-title">
+      <div class="xp-section-wrap">
+        <div class="xp-window xp-window-hero xp-win-animate">
+          <div class="xp-window-titlebar">
+            <span class="xp-window-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" preserveAspectRatio="xMidYMid meet" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2L4 6v6c0 5 3.5 9.2 8 10.8 4.5-1.6 8-5.8 8-10.8V6l-8-4z"></path>
+                <circle cx="11" cy="11" r="2.5"></circle>
+                <path d="M13.5 11H17v2"></path>
+              </svg>
+            </span>
+            <span class="xp-window-title">Benvenuti · Identità Digitale</span>
+            <div class="xp-window-controls">
+              <span class="xp-win-btn xp-win-btn-decor" aria-hidden="true">_</span>
+              <span class="xp-win-btn xp-win-btn-decor" aria-hidden="true">□</span>
+              <span class="xp-win-btn xp-win-btn-decor xp-win-btn-decor-close" aria-hidden="true">×</span>
+            </div>
+          </div>
+
+          <div class="xp-window-body">
+            <div class="xp-window-inner hero-grid">
+            <div class="hero-copy">
+              <p class="hero-kicker">Identità Digitale</p>
+              <h1 id="hero-title">La tua identità digitale è la tua firma. Sai davvero a chi la stai consegnando?</h1>
+              <p class="hero-lead">L'identità digitale è un insieme di dati associati in maniera univoca ad un individuo sotto profilo digitale.</p>
+              <p class="hero-lead">Quest'ultima rappresenta, sostanzialmente, una firma che l'utente concede verso servizi pubblici o privati in modo tale da sottoscriverne la propria autorizzazione.</p>
+              <div class="hero-more">
+                <button type="button" class="read-more-toggle read-more-toggle-dark btn-disclosure btn-disclosure-dark" aria-expanded="false" aria-controls="cad-quote"><span class="disclosure-label">Leggi la definizione ufficiale (Art. 1 CAD)</span> <span class="disclosure-arrow" aria-hidden="true">▾</span></button>
+                <div id="cad-quote" class="read-more quote-box quote-box-dark" hidden>
+                  <p>In Italia, viene definita nell'articolo 1 del codice dell'amministrazione digitale:</p>
+                  <blockquote>
+                    <p><em>"La rappresentazione informatica della corrispondenza tra un utente e i suoi attributi identificativi, verificata attraverso l'insieme dei dati raccolti e registrati in forma digitale secondo modalità fissate [...]"</em></p>
+                  </blockquote>
+                  <p class="quote-source">Fonte: <a href="https://it.wikipedia.org/wiki/Codice_dell'amministrazione_digitale" target="_blank" rel="noopener noreferrer">Wikipedia</a></p>
+                </div>
+              </div>
+              <a class="btn btn-coral btn-hero-primary" href="#timeline">Inizia il percorso ↓</a>
+            </div>
+
+            <div id="digital-pass" class="digital-pass" data-state="before">
+              <p class="pass-hint">Tocca per vedere la differenza</p>
+              <div class="pass-switcher" role="tablist" aria-label="Confronta prima e con identità digitale">
+                <button id="pass-tab-before" type="button" role="tab" class="pass-switch-btn is-active" data-pass-target="before" aria-selected="true" aria-controls="pass-before" tabindex="0">Prima</button>
+                <button id="pass-tab-after" type="button" role="tab" class="pass-switch-btn" data-pass-target="after" aria-selected="false" aria-controls="pass-after" tabindex="-1">Con identità digitale</button>
+              </div>
+              <div class="xp-pass-progress" aria-hidden="true">
+                <div id="pass-progress-track" class="xp-pass-progress-track">
+                  <span class="xp-led-block is-lit"></span>
+                  <span class="xp-led-block is-lit"></span>
+                  <span class="xp-led-block is-lit"></span>
+                  <span class="xp-led-block is-lit"></span>
+                  <span class="xp-led-block"></span>
+                  <span class="xp-led-block"></span>
+                  <span class="xp-led-block"></span>
+                  <span class="xp-led-block"></span>
+                  <span class="xp-led-block"></span>
+                  <span class="xp-led-block"></span>
+                </div>
+              </div>
+              <div class="pass-stage">
+                <div id="pass-before" class="pass-panel" role="tabpanel" aria-labelledby="pass-tab-before">
+                  <svg class="pass-svg" viewBox="0 0 280 148" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
+                    <rect class="svg-card-muted" x="14" y="26" width="76" height="94" rx="4"></rect>
+                    <rect class="svg-fill-con" x="14" y="26" width="76" height="16" rx="2"></rect>
+                    <path class="svg-shackle-con" d="M40 70 V60 A12 12 0 0 1 64 60 V70"></path>
+                    <rect class="svg-fill-con" x="34" y="70" width="36" height="28" rx="4"></rect>
+                    <rect class="svg-card-sand" x="102" y="14" width="76" height="94" rx="4"></rect>
+                    <rect class="svg-fill-gold" x="102" y="14" width="76" height="16" rx="2"></rect>
+                    <path class="svg-shackle-muted" d="M128 58 V48 A12 12 0 0 1 152 48 V58"></path>
+                    <rect class="svg-fill-gold" x="122" y="58" width="36" height="28" rx="4"></rect>
+                    <rect class="svg-card-muted" x="190" y="34" width="76" height="94" rx="4"></rect>
+                    <rect class="svg-fill-con" x="190" y="34" width="76" height="16" rx="2"></rect>
+                    <path class="svg-shackle-con" d="M216 78 V68 A12 12 0 0 1 240 68 V78"></path>
+                    <rect class="svg-fill-con" x="210" y="78" width="36" height="28" rx="4"></rect>
+                  </svg>
+                  <h2 class="pass-title">Com'era internet all'inizio</h2>
+                  <p class="pass-text">Agli albori di internet, l'identità digitale costituiva un concetto distaccato, in quanto nei social dell'epoca, molto spesso gli utenti preferivano l'anonimato, creando vere e proprie identità fittizie e difficili da ricostituire in caso di illeciti.</p>
+                </div>
+                <div id="pass-after" class="pass-panel" role="tabpanel" aria-labelledby="pass-tab-after" hidden>
+                  <svg class="pass-svg" viewBox="0 0 280 148" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
+                    <rect class="svg-card-pearl" x="32" y="18" width="216" height="112" rx="6"></rect>
+                    <rect class="svg-fill-pro" x="32" y="18" width="216" height="22" rx="4"></rect>
+                    <circle class="svg-fill-pro" cx="86" cy="82" r="28"></circle>
+                    <circle class="svg-card-pearl" cx="80" cy="82" r="9"></circle>
+                    <rect class="svg-card-pearl" x="87" y="78" width="20" height="8" rx="2"></rect>
+                    <rect class="svg-fill-pro" x="132" y="62" width="92" height="14" rx="3"></rect>
+                    <rect class="svg-fill-gold" x="132" y="84" width="70" height="12" rx="3"></rect>
+                    <rect class="svg-fill-sage" x="132" y="102" width="52" height="10" rx="3"></rect>
+                  </svg>
+                  <h2 class="pass-title">Com'è oggi: livelli di identità</h2>
+                  <p class="pass-text">L'identità digitale può variare in base alle necessità, partendo da un semplice nome utente e password, fino ai più complessi sistemi di criptaggio utilizzati per conservare dati sensibili (utilizzati in sistemi come SPID e CieID).</p>
+                </div>
+              </div>
+            </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="timeline" class="band band-sand" aria-labelledby="timeline-title">
+      <div class="xp-section-wrap">
+        <div class="xp-window xp-window-wizard xp-win-animate">
+          <div class="xp-window-titlebar">
+            <span class="xp-window-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" preserveAspectRatio="xMidYMid meet" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="6" cy="6" r="2.5"></circle>
+                <circle cx="6" cy="12" r="2.5"></circle>
+                <circle cx="6" cy="18" r="2.5"></circle>
+                <line x1="11" y1="6" x2="20" y2="6"></line>
+                <line x1="11" y1="12" x2="20" y2="12"></line>
+                <line x1="11" y1="18" x2="20" y2="18"></line>
+              </svg>
+            </span>
+            <span class="xp-window-title">Come funziona · Procedura guidata</span>
+            <div class="xp-window-controls">
+              <span class="xp-win-btn xp-win-btn-decor" aria-hidden="true">_</span>
+              <span class="xp-win-btn xp-win-btn-decor" aria-hidden="true">□</span>
+              <span class="xp-win-btn xp-win-btn-decor xp-win-btn-decor-close" aria-hidden="true">×</span>
+            </div>
+          </div>
+
+          <div class="xp-window-body">
+            <div class="xp-window-inner">
+            <div class="section-header xp-wizard-header">
+              <h2 id="timeline-title">Come funziona, passo dopo passo Lorem ipsum</h2>
+              <p class="section-intro">Più l'operazione è delicata, più dati ti vengono chiesti.</p>
+            </div>
+
+            <div id="timeline-track" class="timeline-track">
+              <div id="timeline-rail" class="timeline-rail" aria-hidden="true">
+                <div id="timeline-line-fill" class="timeline-line-fill"></div>
+              </div>
+
+              <article class="timeline-item" data-moment="1">
+                <div class="timeline-node" aria-hidden="true"><span>1</span></div>
+                <div class="timeline-card">
+                  <svg class="timeline-svg" viewBox="0 0 240 100" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
+                    <path class="svg-fill-gold" d="M24 72 A32 32 0 0 1 88 72 Z"></path>
+                    <rect class="svg-fill-petrol" x="108" y="20" width="112" height="64" rx="6"></rect>
+                    <circle class="svg-fill-pro" cx="140" cy="52" r="14"></circle>
+                    <rect class="svg-card-sand" x="164" y="40" width="40" height="10" rx="2"></rect>
+                    <rect class="svg-card-sand" x="164" y="56" width="28" height="10" rx="2"></rect>
+                  </svg>
+                  <p class="timeline-moment-label">Protezione graduale</p>
+                  <h3>1. Livelli di sicurezza e privacy</h3>
+                  <p>Tanto più è complessa l'operazione da svolgere sui servizi online, tanto più dovrà essere completa questa I.D.</p>
+                  <p>Vale a dire che ogni utente, per accedere ad un determinato servizio, usufruirà di determinati livelli di protezione che l'azienda fornitrice dell'I.D. dovrà garantire, soprattutto in qualità di privacy.</p>
+                  <button type="button" class="read-more-toggle btn-disclosure" aria-expanded="false" aria-controls="more-tappa-1" data-label-closed="Leggi di più" data-label-open="Chiudi"><span class="disclosure-label">Leggi di più</span> <span class="disclosure-arrow" aria-hidden="true">▾</span></button>
+                  <div id="more-tappa-1" class="read-more" hidden>
+                    <p>Data l'importanza che i dati arrivino al servizio da parte dell'utente integri e in modalità sicura, è importante introdurre metodologie di firma digitale o complessi algoritmi di criptaggio a chiave pubblica.</p>
+                    <p>Tramite questi metodi è sempre possibile verificarne il NON ripudio della richiesta; dunque, il non ripudio dell'invio e il non ripudio della ricezione dei dati inviati.</p>
+                  </div>
+                </div>
+              </article>
+
+              <article class="timeline-item" data-moment="2">
+                <div class="timeline-node" aria-hidden="true"><span>2</span></div>
+                <div class="timeline-card">
+                  <svg class="timeline-svg" viewBox="0 0 240 100" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
+                    <rect class="svg-fill-petrol" x="86" y="10" width="68" height="80" rx="6"></rect>
+                    <rect class="svg-card-sand" x="96" y="20" width="48" height="52" rx="3"></rect>
+                    <circle class="svg-fill-pro" cx="120" cy="46" r="14"></circle>
+                    <circle class="svg-card-pearl" cx="120" cy="46" r="5"></circle>
+                  </svg>
+                  <p class="timeline-moment-label">Identità unica</p>
+                  <h3>2. SPID: una chiave per pubblico e privati</h3>
+                  <p>Il Sistema Pubblico di Identità Digitale (SPID) è uno strumento di autenticazione per l'accesso ai servizi web erogati dalla pubblica amministrazione italiana.</p>
+                  <p>Lo SPID vale inoltre come identità digitale per accedere ai servizi online dei privati aderenti, con esso cittadini e imprese possono accedere a tali servizi con un'identità digitale unica che ne permette l'accesso e la fruizione da qualsiasi dispositivo.</p>
+                </div>
+              </article>
+
+              <article class="timeline-item" data-moment="3">
+                <div class="timeline-node" aria-hidden="true"><span>3</span></div>
+                <div class="timeline-card">
+                  <svg class="timeline-svg" viewBox="0 0 240 100" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
+                    <rect class="svg-fill-petrol" x="20" y="16" width="92" height="68" rx="6"></rect>
+                    <circle class="svg-fill-gold" cx="62" cy="50" r="18"></circle>
+                    <circle class="svg-fill-petrol" cx="71" cy="45" r="15"></circle>
+                    <rect class="svg-fill-sage" x="128" y="16" width="92" height="68" rx="6"></rect>
+                    <circle class="svg-fill-pro" cx="156" cy="50" r="13"></circle>
+                    <rect class="svg-fill-petrol" x="176" y="42" width="32" height="8" rx="2"></rect>
+                    <rect class="svg-fill-coral" x="176" y="54" width="22" height="8" rx="2"></rect>
+                  </svg>
+                  <p class="timeline-moment-label">Standard europeo</p>
+                  <h3>3. CIE: il documento elettronico europeo</h3>
+                  <p>La Carta d'Identità Elettronica (CIE) è un documento di riconoscimento rilasciato dalla Repubblica Italiana a cominciare dal 2015, conforme al modello imposto dall'Unione europea dal 2022.</p>
+                </div>
+              </article>
+            </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="comparison" class="band band-pearl" aria-labelledby="comparison-title">
+      <div class="xp-section-wrap">
+        <div class="xp-window xp-window-props xp-win-animate">
+          <div class="xp-window-titlebar">
+            <span class="xp-window-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" preserveAspectRatio="xMidYMid meet" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+                <line x1="7" y1="9" x2="17" y2="9"></line>
+                <line x1="7" y1="14" x2="13" y2="14"></line>
+              </svg>
+            </span>
+            <span class="xp-window-title">Confronto · Proprietà di Sistema</span>
+            <div class="xp-window-controls">
+              <span class="xp-win-btn xp-win-btn-decor" aria-hidden="true">_</span>
+              <span class="xp-win-btn xp-win-btn-decor" aria-hidden="true">□</span>
+              <span class="xp-win-btn xp-win-btn-decor xp-win-btn-decor-close" aria-hidden="true">×</span>
+            </div>
+          </div>
+
+          <div class="xp-window-body">
+            <div class="xp-window-inner">
+            <div class="section-header">
+              <h2 id="comparison-title">Comodità e sicurezza, ma a quale prezzo?</h2>
+              <p class="section-intro">Proteggere gli accessi è utile, ma i tuoi dati fanno gola a molti.</p>
+            </div>
+
+            <div class="filter-bar xp-tabs-bar" role="group" aria-label="Filtra vantaggi e attenzioni">
+              <button type="button" class="filter-btn filter-btn-all xp-tab is-active" data-filter="all" aria-pressed="true">Vedi insieme</button>
+              <button type="button" class="filter-btn xp-tab" data-filter="pro" aria-pressed="false">Vantaggi (Pro)</button>
+              <button type="button" class="filter-btn xp-tab" data-filter="contro" aria-pressed="false">Attenzioni (Contro)</button>
+            </div>
+
+            <div class="xp-tab-sheet">
+              <div id="comparison-grid" class="comparison-list" data-active-filter="all">
+                <article class="comparison-card" data-category="pro">
+                  <span class="badge" aria-hidden="true">+</span>
+                  <div class="card-content">
+                    <h3>Fermare l'anonimato negli illeciti</h3>
+                    <p>Secondo molti, infatti, è proprio questo il motivo per cui le piattaforme web o i social dovrebbero adottare (e stanno tuttora adottando) misure di autenticazione tramite I.D.</p>
+                    <button type="button" class="example-toggle btn-disclosure" aria-expanded="false" aria-controls="example-1" data-label-closed="Leggi un esempio" data-label-open="Chiudi"><span class="disclosure-label">Leggi un esempio</span> <span class="disclosure-arrow" aria-hidden="true">▾</span></button>
+                    <div id="example-1" class="example-box" hidden>
+                      <p>Immagina un social network in cui un account anonimo e privo di identità verificata compie un illecito o diffonde minacce mirate, nascondendosi dietro una maschera digitale. In una situazione del genere, poiché l'identità fittizia risulta difficile da ricostituire, risalire concretamente a chi ha agito diventa complesso, mentre un'autenticazione verificata tramite I.D. consente di attribuire con maggiore chiarezza le responsabilità.</p>
+                    </div>
+                  </div>
+                </article>
+
+                <article class="comparison-card" data-category="pro">
+                  <span class="badge" aria-hidden="true">+</span>
+                  <div class="card-content">
+                    <h3>Dati integri e non ripudio</h3>
+                    <p>Per l'importanza che i dati arrivino al servizio da parte dell'utente integri e in modalità sicura è importante introdurre metodologie di firma digitale o complessi algoritmi di criptaggio a chiave pubblica.</p>
+                    <button type="button" class="example-toggle btn-disclosure" aria-expanded="false" aria-controls="example-2" data-label-closed="Leggi di più" data-label-open="Chiudi"><span class="disclosure-label">Leggi di più</span> <span class="disclosure-arrow" aria-hidden="true">▾</span></button>
+                    <div id="example-2" class="example-box" hidden>
+                      <p>Tramite questi metodi è sempre possibile verificarne il NON ripudio della richiesta; dunque, il non ripudio dell'invio e il non ripudio della ricezione dei dati inviati.</p>
+                    </div>
+                  </div>
+                </article>
+
+                <article class="comparison-card" data-category="pro">
+                  <span class="badge" aria-hidden="true">+</span>
+                  <div class="card-content">
+                    <h3>Un solo profilo per pubblico e privati</h3>
+                    <p>Disporre di un'identità digitale riconosciuta, come lo SPID, permette di accedere in modo rapido e unitario sia ai servizi della pubblica amministrazione sia a quelli dei privati aderenti, utilizzando un solo profilo da qualsiasi dispositivo.</p>
+                    <button type="button" class="example-toggle btn-disclosure" aria-expanded="false" aria-controls="example-3" data-label-closed="Leggi di più" data-label-open="Chiudi"><span class="disclosure-label">Leggi di più</span> <span class="disclosure-arrow" aria-hidden="true">▾</span></button>
+                    <div id="example-3" class="example-box" hidden>
+                      <p>Mentre sei fuori casa dallo smartphone, devi consultare una pratica o accedere a un servizio convenzionato: invece di creare nuovi account o ricordare decine di credenziali, entri subito con la tua identità unica, rendendo l'operazione più lineare e immediata.</p>
+                    </div>
+                  </div>
+                </article>
+
+                <article class="comparison-card" data-category="contro">
+                  <span class="badge" aria-hidden="true">!</span>
+                  <div class="card-content">
+                    <h3>I tuoi dati venduti per interesse economico</h3>
+                    <p>Tuttavia, bisogna ricordare che, codeste aziende fanno i propri interessi e non quelli dell'utenza, ordunque, di campo economico.</p>
+                    <button type="button" class="example-toggle btn-disclosure" aria-expanded="false" aria-controls="example-4" data-label-closed="Leggi di più" data-label-open="Chiudi"><span class="disclosure-label">Leggi di più</span> <span class="disclosure-arrow" aria-hidden="true">▾</span></button>
+                    <div id="example-4" class="example-box" hidden>
+                      <p>Molte aziende ricavano grandi percentuali di incassi proprio dalla vendita dei dati personali riferiti ai singoli utenti ad aziende terze, smistandoli in reti fittizie che portano a meno la privacy dei singoli utenti (in quanto non si ha più la certezza che i propri dati personali rimangano solo ed esclusivamente in mano all'azienda che li ha ricevuti).</p>
+                    </div>
+                  </div>
+                </article>
+
+                <article class="comparison-card" data-category="contro">
+                  <span class="badge" aria-hidden="true">!</span>
+                  <div class="card-content">
+                    <h3>Dalla rete libera al controllo</h3>
+                    <p>Ricordiamoci che internet è nato con l'idea dell'essere libero e di tutti... Non è che piano piano questi ideali stanno venendo a meno, e che i singoli stati stiano cercando di prendere controllo dei nostri movimenti online?</p>
+                    <button type="button" class="example-toggle btn-disclosure" aria-expanded="false" aria-controls="example-5" data-label-closed="Leggi di più" data-label-open="Chiudi"><span class="disclosure-label">Leggi di più</span> <span class="disclosure-arrow" aria-hidden="true">▾</span></button>
+                    <div id="example-5" class="example-box" hidden>
+                      <p>Se internet nasce come spazio aperto e condiviso, il rischio concreto di perdere quella libertà emerge quando l'invio e la circolazione dei contenuti sulle piattaforme vengono sottoposti a filtri, segnalazioni e possibili rimozioni decise o interpretate dall'alto.</p>
+                      <p>Anche quando una norma persegue obiettivi sensibili, come nel caso della legge n. 215 del 23 novembre 2026 sui contenuti antisemiti online, resta aperta la questione di quanto il controllo possa estendersi fino a incidere sulla libertà espressiva e sulla vigilanza costante dei movimenti in rete.</p>
+                    </div>
+                  </div>
+                </article>
+
+                <article class="comparison-card" data-category="contro">
+                  <span class="badge" aria-hidden="true">!</span>
+                  <div class="card-content">
+                    <h3>Smistamento dei dati a terzi e impronta digitale</h3>
+                    <p>Molte piattaforme e aziende operano in base ai propri interessi economici e ricavano quote rilevanti proprio dalla vendita o dallo smistamento dei dati personali verso aziende terze, riducendo la certezza che le informazioni restino circoscritte a chi le ha ricevute.</p>
+                    <button type="button" class="example-toggle btn-disclosure" aria-expanded="false" aria-controls="example-6" data-label-closed="Leggi di più" data-label-open="Chiudi"><span class="disclosure-label">Leggi di più</span> <span class="disclosure-arrow" aria-hidden="true">▾</span></button>
+                    <div id="example-6" class="example-box" hidden>
+                      <p>Compili un modulo o accetti condizioni poco chiare su un servizio online pensando di dialogare solo con quel fornitore; poco dopo, i tuoi dati possono confluire in reti e soggetti terzi, facendo sì che la tua impronta digitale venga osservata e valorizzata ben oltre il singolo servizio scelto.</p>
+                    </div>
+                  </div>
+                </article>
+              </div>
+            </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="law-focus" class="band band-sand" aria-labelledby="law-title">
+      <div class="xp-section-wrap">
+        <div class="xp-window xp-window-warning xp-win-animate">
+          <div class="xp-window-titlebar">
+            <span class="xp-window-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" preserveAspectRatio="xMidYMid meet" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3L2 20h20L12 3z"></path>
+                <line x1="12" y1="9" x2="12" y2="14"></line>
+                <circle cx="12" cy="17" r="1" fill="currentColor"></circle>
+              </svg>
+            </span>
+            <span class="xp-window-title">Avviso di Sistema · Legge <span class="nowrap">n.&nbsp;215</span></span>
+            <div class="xp-window-controls">
+              <span class="xp-win-btn xp-win-btn-decor" aria-hidden="true">_</span>
+              <span class="xp-win-btn xp-win-btn-decor" aria-hidden="true">□</span>
+              <span class="xp-win-btn xp-win-btn-decor xp-win-btn-decor-close" aria-hidden="true">×</span>
+            </div>
+          </div>
+
+          <div class="xp-window-body">
+            <div class="xp-window-inner">
+            <div class="law-box xp-warning-panel">
+              <div class="xp-warning-header">
+                <svg class="xp-warning-tri" width="52" height="52" viewBox="0 0 52 52" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
+                  <path d="M26 4L49 46H3L26 4z" fill="#FFCC00" stroke="#5C4300" stroke-width="3" stroke-linejoin="round"></path>
+                  <rect x="24" y="18" width="4" height="16" rx="1.5" fill="#141414"></rect>
+                  <circle cx="26" cy="39" r="2.6" fill="#141414"></circle>
+                </svg>
+                <div class="xp-warning-heading">
+                  <p class="law-badge">DA RICONTROLLARE · Approfondimento normativo</p>
+                  <h2 id="law-title">Quando il controllo entra nelle leggi: il caso della legge <span class="nowrap">n.&nbsp;215</span></h2>
+                </div>
+              </div>
+              <p class="law-lead">In Italia la proposta sull’antisemitismo online è confluita nella legge n. 215 del 23 novembre 2026, in vigore dal 9 dicembre 2026.</p>
+              <p>Nel corso dell’iter parlamentare erano stati presentati diversi disegni di legge. Tra questi, il DDL S. 1722 proponeva espressamente una delega al Governo sui contenuti antisemiti diffusi sulle piattaforme online, nel quadro di una strategia più ampia contro antisemitismo, odio e discriminazioni.</p>
+              <button type="button" class="read-more-toggle btn-disclosure xp-btn" aria-expanded="false" aria-controls="ddl-goals" data-label-closed="Leggi gli obiettivi del DDL S. 1722" data-label-open="Chiudi gli obiettivi"><span class="disclosure-label">Leggi gli obiettivi del DDL S. 1722</span> <span class="disclosure-arrow" aria-hidden="true">▾</span></button>
+              <div id="ddl-goals" class="read-more" hidden>
+                <p>L’obiettivo era affrontare fenomeni come:</p>
+                <ul class="law-list">
+                  <li>diffusione di stereotipi e teorie complottiste antiebraiche;</li>
+                  <li>minacce contro persone, comunità e istituzioni ebraiche;</li>
+                  <li>negazione o banalizzazione della Shoah;</li>
+                  <li>uso di simboli nazisti e incitamento all’odio;</li>
+                  <li>campagne coordinate di molestie e disinformazione sui social.</li>
+                </ul>
+              </div>
+              <p class="quote-source law-source">Fonte: <a href="https://www.senato.it/service/PDF/PDFServer/DF/445581.pdf" target="_blank" rel="noopener noreferrer" aria-describedby="senato-pdf-notice">Senato della Repubblica</a> <span id="senato-pdf-notice" class="pdf-notice">(PDF, si apre in una nuova scheda)</span></p>
+              <div class="quote-box law-quote">
+                <blockquote>
+                  <p><em>"La misura punta soprattutto a coordinare prevenzione, educazione, raccolta dati e risposta istituzionale. Per i contenuti online, il nodo pratico sarà il rapporto con le piattaforme: segnalazioni rapide, conservazione delle prove digitali, rimozione dei contenuti illeciti e tutela contro rimozioni eccessive di opinioni legittime."</em></p>
+                </blockquote>
+                <p class="quote-source">Fonte: Wikipedia</p>
+              </div>
+              <div class="xp-law-verdict">
+                <p class="law-closing">Questo messo in chiaro è un esempio eclatante della direzione che internet sta prendendo negli ultimi anni: per quanto la proposta di legge possa essere anche ottimale, ricordiamo sempre i principi da cui internet deriva... questo non è altro che un metodo di controllo di massa sull'invio dei contenuti sulle piattaforme web, dove lo stato può interpretarne il contenuto ed ipoteticamente cancellarlo.</p>
+              </div>
+            </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="myths" class="band band-sage" aria-labelledby="myths-title">
+      <div class="xp-section-wrap">
+        <div class="xp-window xp-window-myths xp-win-animate">
+          <div class="xp-window-titlebar">
+            <span class="xp-window-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" preserveAspectRatio="xMidYMid meet" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                <path d="M9 10l2 2 4-4"></path>
+              </svg>
+            </span>
+            <span class="xp-window-title">Verifica di Sistema · Si dice che… / Com'è davvero</span>
+            <div class="xp-window-controls">
+              <span class="xp-win-btn xp-win-btn-decor" aria-hidden="true">_</span>
+              <span class="xp-win-btn xp-win-btn-decor" aria-hidden="true">□</span>
+              <span class="xp-win-btn xp-win-btn-decor xp-win-btn-decor-close" aria-hidden="true">×</span>
+            </div>
+          </div>
+
+          <div class="xp-window-body">
+            <div class="xp-window-inner">
+            <div class="section-header">
+              <h2 id="myths-title">Si dice che… / Com'è davvero</h2>
+            </div>
+
+            <div class="myths-grid">
+              <article class="myth-card" data-myth="1">
+                <div class="myth-front">
+                  <div class="myth-number" aria-hidden="true">01</div>
+                  <p class="myth-label">Si dice che…</p>
+                  <h3>L'identità digitale sia soltanto un semplice nome utente e una password.</h3>
+                  <button type="button" class="myth-toggle btn-disclosure xp-btn" aria-expanded="false" aria-controls="myth-panel-1">Scopri com'è davvero</button>
+                </div>
+                <div id="myth-panel-1" class="myth-panel" hidden>
+                  <div class="myth-panel-content">
+                    <p class="myth-real-label">Com'è davvero</p>
+                    <p>In realtà l'identità digitale varia a seconda dell'operazione da svolgere: può partire da un semplice nome utente e password, ma per i servizi più delicati e per i dati sensibili richiede sistemi più complessi, come la firma digitale o il criptaggio utilizzato in strumenti quali SPID e CIE.</p>
+                    <button type="button" class="myth-close xp-btn" aria-controls="myth-panel-1">Torna al dubbio</button>
+                  </div>
+                </div>
+              </article>
+
+              <article class="myth-card" data-myth="2">
+                <div class="myth-front">
+                  <div class="myth-number" aria-hidden="true">02</div>
+                  <p class="myth-label">Si dice che…</p>
+                  <h3>I dati personali forniti online restino soltanto all'azienda a cui li hai affidati.</h3>
+                  <button type="button" class="myth-toggle btn-disclosure xp-btn" aria-expanded="false" aria-controls="myth-panel-2">Scopri com'è davvero</button>
+                </div>
+                <div id="myth-panel-2" class="myth-panel" hidden>
+                  <div class="myth-panel-content">
+                    <p class="myth-real-label">Com'è davvero</p>
+                    <p>Non c'è sempre questa certezza: molte aziende traggono profitto dalla cessione o dallo smistamento dei dati verso aziende terze, rendendo più opaco il percorso delle informazioni e riducendo la tutela della privacy del singolo utente.</p>
+                    <button type="button" class="myth-close xp-btn" aria-controls="myth-panel-2">Torna al dubbio</button>
+                  </div>
+                </div>
+              </article>
+
+              <article class="myth-card" data-myth="3">
+                <div class="myth-front">
+                  <div class="myth-number" aria-hidden="true">03</div>
+                  <p class="myth-label">Si dice che…</p>
+                  <h3>Online nessuno sappia davvero chi sei.</h3>
+                  <button type="button" class="myth-toggle btn-disclosure xp-btn" aria-expanded="false" aria-controls="myth-panel-3">Scopri com'è davvero</button>
+                </div>
+                <div id="myth-panel-3" class="myth-panel" hidden>
+                  <div class="myth-panel-content">
+                    <p class="myth-real-label">Com'è davvero</p>
+                    <p>Questo valeva maggiormente agli albori di internet, quando prevalevano l'anonimato e le identità fittizie; oggi, invece, piattaforme e servizi adottano sempre più spesso sistemi di identificazione e verifica che rendono l'utente riconoscibile e tracciabile.</p>
+                    <button type="button" class="myth-close xp-btn" aria-controls="myth-panel-3">Torna al dubbio</button>
+                  </div>
+                </div>
+              </article>
+            </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="takeaways" class="band band-petrol" aria-labelledby="takeaways-title">
+      <div class="xp-section-wrap">
+        <div class="xp-window xp-window-final xp-win-animate">
+          <div class="xp-window-titlebar">
+            <span class="xp-window-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" preserveAspectRatio="xMidYMid meet" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2L4 6v6c0 5 3.5 9.2 8 10.8 4.5-1.6 8-5.8 8-10.8V6l-8-4z"></path>
+                <path d="M9 12l2 2 4-4"></path>
+              </svg>
+            </span>
+            <span class="xp-window-title">Prima del prossimo clic · Riepilogo finale</span>
+            <div class="xp-window-controls">
+              <span class="xp-win-btn xp-win-btn-decor" aria-hidden="true">_</span>
+              <span class="xp-win-btn xp-win-btn-decor" aria-hidden="true">□</span>
+              <span class="xp-win-btn xp-win-btn-decor xp-win-btn-decor-close" aria-hidden="true">×</span>
+            </div>
+          </div>
+
+          <div class="xp-window-body">
+            <div class="xp-window-inner">
+            <div class="takeaways-lead-box xp-security-dialog xp-win-animate">
+              <svg class="xp-security-icon" width="56" height="56" viewBox="0 0 56 56" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
+                <path d="M28 5L8 13v14c0 12 8.5 21.5 20 24.5C39.5 48.5 48 39 48 27V13L28 5z" fill="#FFCC00" stroke="#5C4300" stroke-width="3" stroke-linejoin="round"></path>
+                <path d="M23 21a5 5 0 0 1 10 0c0 3.5-5 4.5-5 8" fill="none" stroke="#141414" stroke-width="3.2" stroke-linecap="round"></path>
+                <circle cx="28" cy="36" r="2.4" fill="#141414"></circle>
+              </svg>
+              <div class="xp-security-copy">
+                <p class="takeaways-kicker">Fermati un secondo prima del prossimo clic:</p>
+                <p class="takeaways-big-question">Ha veramente senso dare i nostri dati personali ad aziende terze in modo da venir controllati pure nella nostra vita digitale?</p>
+              </div>
+            </div>
+
+            <div class="section-header">
+              <h2 id="takeaways-title">Tre cose da ricordare</h2>
+            </div>
+
+            <div class="takeaways-grid">
+              <article class="takeaway-item" data-takeaway="1">
+                <div class="takeaway-number" aria-hidden="true">01</div>
+                <h3>1. Metti dei paletti prima di accettare</h3>
+                <p>Bisogna dunque saper porre dei paletti a ciò, capire dove effettivamente conviene dare i propri dati personali e tenere a mente la strada che potrebbero percorrere (dunque intuendo dove potrebbero arrivare) leggendo i termini e le condizioni sulla privacy proposte sul sito in questione.</p>
+              </article>
+
+              <article class="takeaway-item" data-takeaway="2">
+                <div class="takeaway-number" aria-hidden="true">02</div>
+                <h3>2. Più l'operazione è delicata, più serve protezione</h3>
+                <p>Più l'operazione online è complessa o delicata, più dev'essere completo e sicuro il livello di protezione dell'identità digitale, garantendo integrità dei dati e non ripudio.</p>
+              </article>
+
+              <article class="takeaway-item" data-takeaway="3">
+                <div class="takeaway-number" aria-hidden="true">03</div>
+                <h3>3. Ricorda la rete libera e chiediti dove vanno i dati</h3>
+                <p>Ricorda che internet è nato con l'idea di essere libero e di tutti, e chiediti sempre dove vadano i tuoi dati e fino a che punto aziende o stati stiano controllando ciò che fai online.</p>
+              </article>
+            </div>
+
+            <div class="takeaways-footer">
+              <button type="button" id="back-to-top" class="xp-btn btn btn-back-top">Torna all'inizio ↑</button>
+            </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer" class="site-footer xp-statusbar">
+    <div class="container footer-inner">
+      <p class="xp-status-pane">La Chiave Digitale · Identità Digitale</p>
+      <p class="xp-status-pane build-meta">Aggiornato il <span id="build-date">__DATA__</span> · Commit <span id="build-commit">__COMMIT__</span></p>
+    </div>
+  </footer>
+</body>
+</html>
