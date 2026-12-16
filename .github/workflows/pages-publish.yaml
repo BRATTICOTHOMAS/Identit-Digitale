@@ -13,8 +13,9 @@ jobs:
     environment:
      name: Identit-Digitale
     steps:
-          - uses: actions/checkout@v4 #Checkout del branch su cui si opera
-
+      #Checkout del branch su cui si opera
+          - uses: actions/checkout@v4
+      #Controllo LOREM-IPSUM
           - name: Check for leftover Lorem ipsum #Controllo LOREM-IPSUM
             run: |
                 if grep -rn -e "Lorem ipsum" --include="*.html" .; then
@@ -22,32 +23,33 @@ jobs:
                   exit 1
                 fi
                 echo "Tutto pulito, nessun Lorem ipsum trovato."
-
-          - name: Check Image #CONTROLLO PESO IMMAGINI
+      #CONTROLLO PESO IMMAGINI
+          - name: Check Image
             run: test -z "$(find . -name '*.webp' -size +500k)"
-
-          - name: Reduction size of HTML #COMPRESSIONE HTML DA CARICARE
+      #COMPRESSIONE HTML DA CARICARE
+          - name: Reduction size of HTML
             run: npx html-minifier-terser ./**/*.html --collapse-whitespace --remove-comments
-
-          - name: Validate CSS #CONTROLLO FUNZIONAMENTO CSS
+      #CONTROLLO FUNZIONAMENTO CSS
+          - name: Validate CSS
             run: npx csstree-validator ./identitDigitale/css/style.css
-
-          - name: Check index.html #CONTROLLO ESISTENZA INDEX
+      #CONTROLLO ESISTENZA INDEX
+          - name: Check index.html
             run: test -f ./identitDigitale/index.html
-
-          - name: Check non-empty main files #CONTROLLO COMPLETEZZA FILE INDEX E ANNESSI
+      #CONTROLLO COMPLETEZZA FILE INDEX E ANNESSI
+          - name: Check non-empty main files
             run: test -s ./identitDigitale/index.html
-
-          - name: List files #MOSTRA LA LISTA DEI FILE / DIR DI CUI FARE DEPLOY
+      #MOSTRA LA LISTA DEI FILE / DIR DI CUI FARE DEPLOY
+          - name: List files
             run: ls -la
-
-          - name: Check page title #CONTROLLA SE ESISTE IL TAG TITLE IN INDEX
+      #CONTROLLA SE ESISTE IL TAG TITLE IN INDEX
+          - name: Check page title
             run: grep -qi "<title>" ./identitDigitale/index.html
-
-          - uses: lycheeverse/lychee-action@v2 #CONTROLLO DEGLI URL
-
-          - uses: actions/upload-pages-artifact@v4 #UPLOAD DEI FILE
+      #CONTROLLO DEGLI URL
+          - uses: lycheeverse/lychee-action@v2
+      #UPLOAD DEI FILE
+          - uses: actions/upload-pages-artifact@v4
             with:
               path: ./identitDigitale
 
-          - uses: actions/deploy-pages@v4 #DEPLOY SU GITHUB-PAGES
+      #DEPLOY SU GITHUB-PAGES
+          - uses: actions/deploy-pages@v4
