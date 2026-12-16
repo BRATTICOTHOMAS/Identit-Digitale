@@ -5,20 +5,28 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="L'identità digitale è un insieme di dati associati in maniera univoca ad un individuo sotto profilo digitale.">
   <title>La Chiave Digitale — Guida a SPID, CIE e Social</title>
+  <script>
+    try {
+      var t = localStorage.getItem('chiave_digitale_theme');
+      if (['luna-blue', 'olive-green', 'silver', 'high-contrast'].indexOf(t) > -1) document.documentElement.dataset.theme = t;
+      var f = localStorage.getItem('chiave_digitale_font_level');
+      if (f === '1' || f === '2') document.documentElement.dataset.fontScale = f;
+    } catch (e) {}
+  </script>
   <link rel="stylesheet" href="css/style.css">
   <script src="js/main.js" defer></script>
 </head>
 <body>
   <a href="#main-content" class="skip-link">Salta al contenuto principale</a>
 
-  <header id="site-header" class="xp-taskbar">
-    <div class="xp-taskbar-inner">
-      <button id="start-toggle" class="xp-start-btn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="start-menu" aria-label="SCOPRI DI PIÙ" title="SCOPRI DI PIÙ">
-        <span class="xp-start-label">SCOPRI DI PIÙ</span>
+  <header id="site-header" class="ui-taskbar">
+    <div class="ui-taskbar-inner">
+      <button id="start-toggle" class="ui-start-btn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="start-menu" aria-label="SCOPRI DI PIÙ" title="SCOPRI DI PIÙ">
+        <span class="ui-start-label">SCOPRI DI PIÙ</span>
       </button>
 
-      <nav class="xp-taskbar-nav" aria-label="Navigazione sezioni">
-        <ul id="taskbar-tabs" class="xp-taskbar-tabs">
+      <nav class="ui-taskbar-nav" aria-label="Navigazione sezioni">
+        <ul id="taskbar-tabs" class="ui-taskbar-tabs">
           <li>
             <a href="#hero" data-section="hero" aria-label="Inizio" title="Inizio">
               <svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -50,6 +58,15 @@
             </a>
           </li>
           <li>
+            <a href="#law-focus" data-section="law-focus" aria-label="Legge n. 215" title="Legge n. 215">
+              <svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 2h9l5 5v15H6V2z"></path>
+                <path d="M15 2v5h5"></path>
+              </svg>
+              <span class="nav-label">Legge n. 215</span>
+            </a>
+          </li>
+          <li>
             <a href="#myths" data-section="myths" aria-label="Si dice che" title="Si dice che">
               <svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M21 14a2 2 0 0 1-2 2H8l-5 4V6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v8z"></path>
@@ -71,14 +88,15 @@
         </ul>
       </nav>
 
-      <div class="xp-systray">
-        <button id="settings-toggle" class="xp-tray-btn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="settings-dialog" aria-label="Impostazioni" title="Impostazioni">
+      <div class="ui-systray">
+        <button id="settings-toggle" class="ui-tray-btn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="settings-dialog" aria-label="Impostazioni" title="Impostazioni">
           <svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="3"></circle>
             <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.08a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
           </svg>
           <span class="nav-label">Impostazioni</span>
         </button>
+        <time id="taskbar-clock" class="ui-clock" aria-label="Ora attuale"></time>
       </div>
     </div>
     <div id="reading-progress-bar" class="reading-progress-bar" aria-hidden="true">
@@ -87,88 +105,25 @@
   </header>
 
   <div id="start-menu" class="whistler-menu" role="dialog" aria-modal="true" aria-labelledby="start-menu-title" hidden>
-    <div class="whistler-header">
-      <div class="whistler-brand">
-        <svg width="24" height="24" viewBox="0 0 24 24" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M12 2L4 6v6c0 5 3.5 9.2 8 10.8 4.5-1.6 8-5.8 8-10.8V6l-8-4z"></path>
-          <circle cx="11" cy="11" r="2.5"></circle>
-          <path d="M13.5 11H17v2"></path>
-        </svg>
-        <h2 id="start-menu-title" class="whistler-title">La Chiave Digitale — Menu</h2>
-      </div>
-      <button id="start-close" class="xp-btn whistler-close-btn" type="button" aria-label="Chiudi Menu">Chiudi ×</button>
-    </div>
+    <div class="whistler-band whistler-band-top" aria-hidden="true"></div>
 
     <div class="whistler-stage">
-      <div class="whistler-bg-stage" aria-hidden="true">
-        <div class="whistler-bg-icon is-active" data-preview-icon="hero">
-          <svg viewBox="0 0 120 120" preserveAspectRatio="xMidYMid meet" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M60 12L22 28v28c0 24 16 44 38 52 22-8 38-28 38-52V28L60 12z"></path>
-            <circle cx="52" cy="56" r="11"></circle>
-            <path d="M63 56h18v9M74 56v6"></path>
-          </svg>
-        </div>
-        <div class="whistler-bg-icon" data-preview-icon="timeline">
-          <svg viewBox="0 0 120 120" preserveAspectRatio="xMidYMid meet" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="34" y1="22" x2="34" y2="98"></line>
-            <circle cx="34" cy="28" r="10" fill="currentColor"></circle>
-            <circle cx="34" cy="60" r="10" fill="currentColor"></circle>
-            <circle cx="34" cy="92" r="10" fill="currentColor"></circle>
-            <rect x="56" y="20" width="46" height="16" rx="4"></rect>
-            <rect x="56" y="52" width="46" height="16" rx="4"></rect>
-            <rect x="56" y="84" width="46" height="16" rx="4"></rect>
-          </svg>
-        </div>
-        <div class="whistler-bg-icon" data-preview-icon="comparison">
-          <svg viewBox="0 0 120 120" preserveAspectRatio="xMidYMid meet" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M60 18v80M36 98h48M24 38h72"></path>
-            <path d="M24 38l-12 28h24L24 38zM96 38l-12 28h24L96 38z"></path>
-            <path d="M12 66a12 12 0 0 0 24 0M84 66a12 12 0 0 0 24 0"></path>
-          </svg>
-        </div>
-        <div class="whistler-bg-icon" data-preview-icon="law-focus">
-          <svg viewBox="0 0 120 120" preserveAspectRatio="xMidYMid meet" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M30 16h44l20 20v68H30V16z"></path>
-            <path d="M74 16v20h20"></path>
-            <line x1="44" y1="54" x2="78" y2="54"></line>
-            <line x1="44" y1="70" x2="78" y2="70"></line>
-            <line x1="44" y1="86" x2="66" y2="86"></line>
-          </svg>
-        </div>
-        <div class="whistler-bg-icon" data-preview-icon="myths">
-          <svg viewBox="0 0 120 120" preserveAspectRatio="xMidYMid meet" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M44 82h32M48 94h24"></path>
-            <path d="M42 74c-8-7-12-17-12-27a30 30 0 1 1 60 0c0 10-4 20-12 27H42z"></path>
-            <path d="M52 44a8 8 0 0 1 16 0c0 6-8 8-8 14"></path>
-            <circle cx="60" cy="66" r="2" fill="currentColor"></circle>
-          </svg>
-        </div>
-        <div class="whistler-bg-icon" data-preview-icon="takeaways">
-          <svg viewBox="0 0 120 120" preserveAspectRatio="xMidYMid meet" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="24" y="18" width="72" height="84" rx="8"></rect>
-            <path d="M38 42l7 7 13-13M38 64l7 7 13-13M38 86l7 7 13-13"></path>
-            <line x1="66" y1="44" x2="84" y2="44"></line>
-            <line x1="66" y1="66" x2="84" y2="66"></line>
-            <line x1="66" y1="88" x2="84" y2="88"></line>
-          </svg>
-        </div>
-        <div class="whistler-bg-icon" data-preview-icon="settings">
-          <svg viewBox="0 0 120 120" preserveAspectRatio="xMidYMid meet" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="18" y="20" width="84" height="58" rx="6"></rect>
-            <path d="M42 96h36M60 78v18"></path>
-            <circle cx="60" cy="49" r="12"></circle>
-            <path d="M60 32v5M60 61v5M43 49h5M72 49h5"></path>
-          </svg>
-        </div>
-        <p id="whistler-preview-label" class="whistler-preview-label">Inizio · La tua firma digitale</p>
+      <div class="whistler-welcome">
+        <svg class="whistler-logo" width="96" height="96" viewBox="0 0 120 120" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M60 12L22 28v28c0 24 16 44 38 52 22-8 38-28 38-52V28L60 12z"></path>
+          <circle cx="52" cy="56" r="11"></circle>
+          <path d="M63 56h18v9M74 56v6"></path>
+        </svg>
+        <h2 id="start-menu-title" class="whistler-title">La Chiave Digitale</h2>
+        <p class="whistler-lead">Per iniziare, scegli un argomento</p>
       </div>
 
       <div class="whistler-divider" aria-hidden="true"></div>
 
-      <nav class="whistler-options-wrap" aria-label="Menu Start rapido">
+      <nav class="whistler-options-wrap" aria-label="Argomenti della guida">
         <ul class="whistler-options">
           <li>
-            <a class="whistler-option" href="#hero" data-section="hero" data-preview="hero" data-preview-text="Inizio · La tua firma digitale">
+            <a class="whistler-option" href="#hero" data-section="hero">
               <span class="whistler-option-icon" aria-hidden="true">
                 <svg width="24" height="24" viewBox="0 0 24 24" preserveAspectRatio="xMidYMid meet" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M12 2L4 6v6c0 5 3.5 9.2 8 10.8 4.5-1.6 8-5.8 8-10.8V6l-8-4z"></path>
@@ -181,7 +136,7 @@
             </a>
           </li>
           <li>
-            <a class="whistler-option" href="#timeline" data-section="timeline" data-preview="timeline" data-preview-text="Come funziona · SPID, CIE e livelli">
+            <a class="whistler-option" href="#timeline" data-section="timeline">
               <span class="whistler-option-icon" aria-hidden="true">
                 <svg width="24" height="24" viewBox="0 0 24 24" preserveAspectRatio="xMidYMid meet" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <circle cx="6" cy="6" r="2.5"></circle>
@@ -199,7 +154,7 @@
             </a>
           </li>
           <li>
-            <a class="whistler-option" href="#comparison" data-section="comparison" data-preview="comparison" data-preview-text="Pro e Contro · Comodità e rischi">
+            <a class="whistler-option" href="#comparison" data-section="comparison">
               <span class="whistler-option-icon" aria-hidden="true">
                 <svg width="24" height="24" viewBox="0 0 24 24" preserveAspectRatio="xMidYMid meet" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M12 3v18M5 7h14M7 21h10"></path>
@@ -212,7 +167,7 @@
             </a>
           </li>
           <li>
-            <a class="whistler-option" href="#law-focus" data-section="law-focus" data-preview="law-focus" data-preview-text="Approfondimento · Legge n. 215">
+            <a class="whistler-option" href="#law-focus" data-section="law-focus">
               <span class="whistler-option-icon" aria-hidden="true">
                 <svg width="24" height="24" viewBox="0 0 24 24" preserveAspectRatio="xMidYMid meet" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M6 2h9l5 5v15H6V2z"></path>
@@ -226,7 +181,7 @@
             </a>
           </li>
           <li>
-            <a class="whistler-option" href="#myths" data-section="myths" data-preview="myths" data-preview-text="Si dice che · Com'è davvero">
+            <a class="whistler-option" href="#myths" data-section="myths">
               <span class="whistler-option-icon" aria-hidden="true">
                 <svg width="24" height="24" viewBox="0 0 24 24" preserveAspectRatio="xMidYMid meet" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <circle cx="12" cy="10" r="6"></circle>
@@ -240,7 +195,7 @@
             </a>
           </li>
           <li>
-            <a class="whistler-option" href="#takeaways" data-section="takeaways" data-preview="takeaways" data-preview-text="Da ricordare · Tre regole d'oro">
+            <a class="whistler-option" href="#takeaways" data-section="takeaways">
               <span class="whistler-option-icon" aria-hidden="true">
                 <svg width="24" height="24" viewBox="0 0 24 24" preserveAspectRatio="xMidYMid meet" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <rect x="4" y="3" width="16" height="18" rx="2"></rect>
@@ -254,7 +209,7 @@
             </a>
           </li>
           <li>
-            <button id="start-open-settings" class="whistler-option whistler-option-btn" type="button" data-preview="settings" data-preview-text="Impostazioni · Schermo e Testo">
+            <button id="start-open-settings" class="whistler-option whistler-option-btn" type="button">
               <span class="whistler-option-icon" aria-hidden="true">
                 <svg width="24" height="24" viewBox="0 0 24 24" preserveAspectRatio="xMidYMid meet" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <rect x="2" y="3" width="20" height="14" rx="2"></rect>
@@ -263,7 +218,7 @@
               </span>
               <span class="whistler-option-text">
                 <strong>Impostazioni · Schermo e Testo</strong>
-                <small>Cambia tema Windows XP e dimensione carattere</small>
+                <small>Cambia tema e dimensione del carattere</small>
               </span>
             </button>
           </li>
@@ -271,64 +226,68 @@
       </nav>
     </div>
 
-    <div class="whistler-footer">
-      <p class="whistler-footer-hint">Passa su una voce per l'anteprima o premi Esc per chiudere</p>
+    <div class="whistler-band whistler-band-bottom">
+      <button id="start-close" class="whistler-off" type="button">
+        <span class="whistler-off-icon" aria-hidden="true">×</span>
+        <span>Chiudi il menu</span>
+      </button>
+      <p class="whistler-footer-hint">Scegli un argomento oppure premi Esc per tornare alla pagina.</p>
     </div>
   </div>
 
-  <div id="settings-backdrop" class="xp-dialog-backdrop" hidden>
-    <div id="settings-dialog" class="xp-window xp-dialog" role="dialog" aria-modal="true" aria-labelledby="settings-dialog-title">
-      <div class="xp-window-titlebar">
-        <span class="xp-window-icon" aria-hidden="true">
+  <div id="settings-backdrop" class="ui-dialog-backdrop" hidden>
+    <div id="settings-dialog" class="frame ui-dialog" role="dialog" aria-modal="true" aria-labelledby="settings-dialog-title">
+      <div class="frame-titlebar">
+        <span class="frame-icon" aria-hidden="true">
           <svg width="18" height="18" viewBox="0 0 24 24" preserveAspectRatio="xMidYMid meet" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <rect x="2" y="3" width="20" height="14" rx="2"></rect>
             <path d="M8 21h8M12 17v4"></path>
           </svg>
         </span>
-        <h2 id="settings-dialog-title" class="xp-window-title">Impostazioni · Schermo e Testo</h2>
-        <div class="xp-window-controls">
-          <button id="settings-close" class="xp-win-btn xp-win-btn-close" type="button" aria-label="Chiudi Impostazioni">×</button>
+        <h2 id="settings-dialog-title" class="frame-title">Impostazioni · Schermo e Testo</h2>
+        <div class="frame-controls">
+          <button id="settings-close" class="win-btn win-btn-close" type="button" aria-label="Chiudi Impostazioni">×</button>
         </div>
       </div>
 
-      <div class="xp-window-body">
-        <div class="xp-setting-group">
-          <h3 class="xp-setting-heading">Dimensione del testo</h3>
-          <p class="xp-setting-desc">Ingrandisci o riduci i caratteri dell'intera guida.</p>
-          <div class="xp-font-controls" role="group" aria-label="Dimensione del testo">
-            <button id="font-decrease" class="xp-btn xp-font-btn" type="button" aria-label="Riduci dimensione del testo">A-</button>
-            <span id="font-size-value" class="xp-font-badge">100%</span>
-            <button id="font-increase" class="xp-btn xp-font-btn" type="button" aria-label="Aumenta dimensione del testo">A+</button>
+      <div class="frame-body">
+        <div class="ui-setting-group">
+          <h3 class="ui-setting-heading">Dimensione del testo</h3>
+          <p class="ui-setting-desc">Ingrandisci o riduci i caratteri dell'intera guida.</p>
+          <div class="ui-font-controls" role="group" aria-label="Dimensione del testo">
+            <button id="font-decrease" class="ui-btn ui-font-btn" type="button" aria-label="Riduci dimensione del testo">A-</button>
+            <span id="font-size-value" class="ui-font-badge">100%</span>
+            <button id="font-increase" class="ui-btn ui-font-btn" type="button" aria-label="Aumenta dimensione del testo">A+</button>
             <span id="font-size-status" class="sr-only" aria-live="polite"></span>
           </div>
         </div>
 
-        <div class="xp-setting-group">
-          <h3 class="xp-setting-heading">Tema Windows XP</h3>
-          <p class="xp-setting-desc">Scegli l'aspetto delle finestre e i colori di lettura.</p>
-          <div class="theme-grid" role="group" aria-label="Seleziona tema Windows XP">
-            <button class="xp-btn theme-option" type="button" data-theme-choice="luna-blue" aria-pressed="true">
-              <span class="xp-swatch xp-swatch-luna" aria-hidden="true"></span>
+        <div class="ui-setting-group">
+          <h3 class="ui-setting-heading">Tema dei colori</h3>
+          <p class="ui-setting-desc">Scegli l'aspetto delle finestre e i colori di lettura.</p>
+          <div class="theme-grid" role="group" aria-label="Seleziona il tema">
+            <button class="ui-btn theme-option" type="button" data-theme-choice="luna-blue" aria-pressed="true">
+              <span class="ui-swatch ui-swatch-luna" aria-hidden="true"></span>
               <span>Luna Blu</span>
             </button>
-            <button class="xp-btn theme-option" type="button" data-theme-choice="olive-green" aria-pressed="false">
-              <span class="xp-swatch xp-swatch-olive" aria-hidden="true"></span>
+            <button class="ui-btn theme-option" type="button" data-theme-choice="olive-green" aria-pressed="false">
+              <span class="ui-swatch ui-swatch-olive" aria-hidden="true"></span>
               <span>Verde Oliva</span>
             </button>
-            <button class="xp-btn theme-option" type="button" data-theme-choice="silver" aria-pressed="false">
-              <span class="xp-swatch xp-swatch-silver" aria-hidden="true"></span>
+            <button class="ui-btn theme-option" type="button" data-theme-choice="silver" aria-pressed="false">
+              <span class="ui-swatch ui-swatch-silver" aria-hidden="true"></span>
               <span>Argento</span>
             </button>
-            <button class="xp-btn theme-option" type="button" data-theme-choice="high-contrast" aria-pressed="false">
-              <span class="xp-swatch xp-swatch-hc" aria-hidden="true"></span>
+            <button class="ui-btn theme-option" type="button" data-theme-choice="high-contrast" aria-pressed="false">
+              <span class="ui-swatch ui-swatch-hc" aria-hidden="true"></span>
               <span>Alto Contrasto</span>
             </button>
           </div>
           <span id="theme-status" class="sr-only" aria-live="polite"></span>
         </div>
 
-        <div class="xp-dialog-footer">
-          <button id="settings-close-footer" class="xp-btn" type="button">Chiudi</button>
+        <div class="ui-dialog-footer">
+          <button id="settings-close-footer" class="ui-btn" type="button">Chiudi</button>
         </div>
       </div>
     </div>
@@ -336,21 +295,21 @@
 
   <main id="main-content" tabindex="-1">
     <section id="hero" class="band band-petrol" aria-labelledby="hero-title">
-      <div class="xp-section-wrap">
-        <div class="xp-window xp-window-hero xp-win-animate">
-          <div class="xp-window-titlebar">
-            <span class="xp-window-icon" aria-hidden="true">
+      <div class="ui-section-wrap">
+        <div class="frame frame-hero win-animate">
+          <div class="frame-titlebar">
+            <span class="frame-icon" aria-hidden="true">
               <svg width="18" height="18" viewBox="0 0 24 24" preserveAspectRatio="xMidYMid meet" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M12 2L4 6v6c0 5 3.5 9.2 8 10.8 4.5-1.6 8-5.8 8-10.8V6l-8-4z"></path>
                 <circle cx="11" cy="11" r="2.5"></circle>
                 <path d="M13.5 11H17v2"></path>
               </svg>
             </span>
-            <span class="xp-window-title">Benvenuti · Identità Digitale</span>
+            <span class="frame-title">Benvenuti · Identità Digitale</span>
           </div>
 
-          <div class="xp-window-body">
-            <div class="xp-window-inner hero-grid">
+          <div class="frame-body">
+            <div class="frame-inner hero-grid">
             <div class="hero-copy">
               <p class="hero-kicker">Identità Digitale</p>
               <h1 id="hero-title">La tua identità digitale è la tua firma. Sai davvero a chi la stai consegnando?</h1>
@@ -375,18 +334,18 @@
                 <button id="pass-tab-before" type="button" role="tab" class="pass-switch-btn is-active" data-pass-target="before" aria-selected="true" aria-controls="pass-before" tabindex="0">Prima</button>
                 <button id="pass-tab-after" type="button" role="tab" class="pass-switch-btn" data-pass-target="after" aria-selected="false" aria-controls="pass-after" tabindex="-1">Con identità digitale</button>
               </div>
-              <div class="xp-pass-progress" aria-hidden="true">
-                <div id="pass-progress-track" class="xp-pass-progress-track">
-                  <span class="xp-led-block is-lit"></span>
-                  <span class="xp-led-block is-lit"></span>
-                  <span class="xp-led-block is-lit"></span>
-                  <span class="xp-led-block is-lit"></span>
-                  <span class="xp-led-block"></span>
-                  <span class="xp-led-block"></span>
-                  <span class="xp-led-block"></span>
-                  <span class="xp-led-block"></span>
-                  <span class="xp-led-block"></span>
-                  <span class="xp-led-block"></span>
+              <div class="ui-pass-progress" aria-hidden="true">
+                <div id="pass-progress-track" class="ui-pass-progress-track">
+                  <span class="ui-led-block is-lit"></span>
+                  <span class="ui-led-block is-lit"></span>
+                  <span class="ui-led-block is-lit"></span>
+                  <span class="ui-led-block is-lit"></span>
+                  <span class="ui-led-block"></span>
+                  <span class="ui-led-block"></span>
+                  <span class="ui-led-block"></span>
+                  <span class="ui-led-block"></span>
+                  <span class="ui-led-block"></span>
+                  <span class="ui-led-block"></span>
                 </div>
               </div>
               <div class="pass-stage">
@@ -430,10 +389,10 @@
       </div>
     </section>
     <section id="timeline" class="band band-sand" aria-labelledby="timeline-title">
-      <div class="xp-section-wrap">
-        <div class="xp-window xp-window-wizard xp-win-animate">
-          <div class="xp-window-titlebar">
-            <span class="xp-window-icon" aria-hidden="true">
+      <div class="ui-section-wrap">
+        <div class="frame frame-wizard win-animate">
+          <div class="frame-titlebar">
+            <span class="frame-icon" aria-hidden="true">
               <svg width="18" height="18" viewBox="0 0 24 24" preserveAspectRatio="xMidYMid meet" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <circle cx="6" cy="6" r="2.5"></circle>
                 <circle cx="6" cy="12" r="2.5"></circle>
@@ -443,12 +402,12 @@
                 <line x1="11" y1="18" x2="20" y2="18"></line>
               </svg>
             </span>
-            <span class="xp-window-title">Come funziona · Procedura guidata</span>
+            <span class="frame-title">Come funziona · Procedura guidata</span>
           </div>
 
-          <div class="xp-window-body">
-            <div class="xp-window-inner">
-            <div class="section-header xp-wizard-header">
+          <div class="frame-body">
+            <div class="frame-inner">
+            <div class="section-header ui-wizard-header">
               <h2 id="timeline-title">Come funziona, passo dopo passo</h2>
               <p class="section-intro">Più l'operazione è delicata, più dati ti vengono chiesti.</p>
             </div>
@@ -520,33 +479,33 @@
       </div>
     </section>
     <section id="comparison" class="band band-pearl" aria-labelledby="comparison-title">
-      <div class="xp-section-wrap">
-        <div class="xp-window xp-window-props xp-win-animate">
-          <div class="xp-window-titlebar">
-            <span class="xp-window-icon" aria-hidden="true">
+      <div class="ui-section-wrap">
+        <div class="frame frame-props win-animate">
+          <div class="frame-titlebar">
+            <span class="frame-icon" aria-hidden="true">
               <svg width="18" height="18" viewBox="0 0 24 24" preserveAspectRatio="xMidYMid meet" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <rect x="3" y="4" width="18" height="16" rx="2"></rect>
                 <line x1="7" y1="9" x2="17" y2="9"></line>
                 <line x1="7" y1="14" x2="13" y2="14"></line>
               </svg>
             </span>
-            <span class="xp-window-title">Confronto · Proprietà di Sistema</span>
+            <span class="frame-title">Confronto · Proprietà di Sistema</span>
           </div>
 
-          <div class="xp-window-body">
-            <div class="xp-window-inner">
+          <div class="frame-body">
+            <div class="frame-inner">
             <div class="section-header">
               <h2 id="comparison-title">Comodità e sicurezza, ma a quale prezzo?</h2>
               <p class="section-intro">Proteggere gli accessi è utile, ma i tuoi dati fanno gola a molti.</p>
             </div>
 
-            <div class="filter-bar xp-tabs-bar" role="group" aria-label="Filtra vantaggi e attenzioni">
-              <button type="button" class="filter-btn filter-btn-all xp-tab is-active" data-filter="all" aria-pressed="true">Vedi insieme</button>
-              <button type="button" class="filter-btn xp-tab" data-filter="pro" aria-pressed="false">Vantaggi (Pro)</button>
-              <button type="button" class="filter-btn xp-tab" data-filter="contro" aria-pressed="false">Attenzioni (Contro)</button>
+            <div class="filter-bar ui-tabs-bar" role="group" aria-label="Filtra vantaggi e attenzioni">
+              <button type="button" class="filter-btn filter-btn-all ui-tab is-active" data-filter="all" aria-pressed="true">Vedi insieme</button>
+              <button type="button" class="filter-btn ui-tab" data-filter="pro" aria-pressed="false">Vantaggi (Pro)</button>
+              <button type="button" class="filter-btn ui-tab" data-filter="contro" aria-pressed="false">Attenzioni (Contro)</button>
             </div>
 
-            <div class="xp-tab-sheet">
+            <div class="ui-tab-sheet">
               <div id="comparison-grid" class="comparison-list" data-active-filter="all">
                 <article class="comparison-card" data-category="pro">
                   <span class="badge" aria-hidden="true">+</span>
@@ -629,36 +588,36 @@
     </section>
 
     <section id="law-focus" class="band band-sand" aria-labelledby="law-title">
-      <div class="xp-section-wrap">
-        <div class="xp-window xp-window-warning xp-win-animate">
-          <div class="xp-window-titlebar">
-            <span class="xp-window-icon" aria-hidden="true">
+      <div class="ui-section-wrap">
+        <div class="frame frame-warning win-animate">
+          <div class="frame-titlebar">
+            <span class="frame-icon" aria-hidden="true">
               <svg width="18" height="18" viewBox="0 0 24 24" preserveAspectRatio="xMidYMid meet" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M12 3L2 20h20L12 3z"></path>
                 <line x1="12" y1="9" x2="12" y2="14"></line>
                 <circle cx="12" cy="17" r="1" fill="currentColor"></circle>
               </svg>
             </span>
-            <span class="xp-window-title">Avviso di Sistema · Legge <span class="nowrap">n.&nbsp;215</span></span>
+            <span class="frame-title">Avviso di Sistema · Legge <span class="nowrap">n.&nbsp;215</span></span>
           </div>
 
-          <div class="xp-window-body">
-            <div class="xp-window-inner">
-            <div class="law-box xp-warning-panel">
-              <div class="xp-warning-header">
-                <svg class="xp-warning-tri" width="52" height="52" viewBox="0 0 52 52" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
+          <div class="frame-body">
+            <div class="frame-inner">
+            <div class="law-box ui-warning-panel">
+              <div class="ui-warning-header">
+                <svg class="ui-warning-tri" width="52" height="52" viewBox="0 0 52 52" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
                   <path d="M26 4L49 46H3L26 4z" fill="#FFCC00" stroke="#5C4300" stroke-width="3" stroke-linejoin="round"></path>
                   <rect x="24" y="18" width="4" height="16" rx="1.5" fill="#141414"></rect>
                   <circle cx="26" cy="39" r="2.6" fill="#141414"></circle>
                 </svg>
-                <div class="xp-warning-heading">
+                <div class="ui-warning-heading">
                   <p class="law-badge">Approfondimento normativo</p>
                   <h2 id="law-title">Quando il controllo entra nelle leggi: il caso della legge <span class="nowrap">n.&nbsp;215</span></h2>
                 </div>
               </div>
               <p class="law-lead">In Italia la proposta sull’antisemitismo online è confluita nella legge n. 215 del 23 novembre 2026, in vigore dal 9 dicembre 2026.</p>
               <p>Nel corso dell’iter parlamentare erano stati presentati diversi disegni di legge. Tra questi, il DDL S. 1722 proponeva espressamente una delega al Governo sui contenuti antisemiti diffusi sulle piattaforme online, nel quadro di una strategia più ampia contro antisemitismo, odio e discriminazioni.</p>
-              <button type="button" class="read-more-toggle btn-disclosure xp-btn" aria-expanded="false" aria-controls="ddl-goals" data-label-closed="Leggi gli obiettivi del DDL S. 1722" data-label-open="Chiudi gli obiettivi"><span class="disclosure-label">Leggi gli obiettivi del DDL S. 1722</span> <span class="disclosure-arrow" aria-hidden="true">▾</span></button>
+              <button type="button" class="read-more-toggle btn-disclosure ui-btn" aria-expanded="false" aria-controls="ddl-goals" data-label-closed="Leggi gli obiettivi del DDL S. 1722" data-label-open="Chiudi gli obiettivi"><span class="disclosure-label">Leggi gli obiettivi del DDL S. 1722</span> <span class="disclosure-arrow" aria-hidden="true">▾</span></button>
               <div id="ddl-goals" class="read-more" hidden>
                 <p>L’obiettivo era affrontare fenomeni come:</p>
                 <ul class="law-list">
@@ -676,7 +635,7 @@
                 </blockquote>
                 <p class="quote-source">Fonte: Wikipedia</p>
               </div>
-              <div class="xp-law-verdict">
+              <div class="ui-law-verdict">
                 <p class="law-closing">Questo messo in chiaro è un esempio eclatante della direzione che internet sta prendendo negli ultimi anni: per quanto la proposta di legge possa essere anche ottimale, ricordiamo sempre i principi da cui internet deriva... questo non è altro che un metodo di controllo di massa sull'invio dei contenuti sulle piattaforme web, dove lo stato può interpretarne il contenuto ed ipoteticamente cancellarlo.</p>
               </div>
             </div>
@@ -687,20 +646,20 @@
     </section>
 
     <section id="myths" class="band band-sage" aria-labelledby="myths-title">
-      <div class="xp-section-wrap">
-        <div class="xp-window xp-window-myths xp-win-animate">
-          <div class="xp-window-titlebar">
-            <span class="xp-window-icon" aria-hidden="true">
+      <div class="ui-section-wrap">
+        <div class="frame frame-myths win-animate">
+          <div class="frame-titlebar">
+            <span class="frame-icon" aria-hidden="true">
               <svg width="18" height="18" viewBox="0 0 24 24" preserveAspectRatio="xMidYMid meet" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
                 <path d="M9 10l2 2 4-4"></path>
               </svg>
             </span>
-            <span class="xp-window-title">Verifica di Sistema · Si dice che… / Com'è davvero</span>
+            <span class="frame-title">Verifica di Sistema · Si dice che… / Com'è davvero</span>
           </div>
 
-          <div class="xp-window-body">
-            <div class="xp-window-inner">
+          <div class="frame-body">
+            <div class="frame-inner">
             <div class="section-header">
               <h2 id="myths-title">Si dice che… / Com'è davvero</h2>
             </div>
@@ -711,13 +670,13 @@
                   <div class="myth-number" aria-hidden="true">01</div>
                   <p class="myth-label">Si dice che…</p>
                   <h3>L'identità digitale sia soltanto un semplice nome utente e una password.</h3>
-                  <button type="button" class="myth-toggle btn-disclosure xp-btn" aria-expanded="false" aria-controls="myth-panel-1">Scopri com'è davvero</button>
+                  <button type="button" class="myth-toggle btn-disclosure ui-btn" aria-expanded="false" aria-controls="myth-panel-1">Scopri com'è davvero</button>
                 </div>
                 <div id="myth-panel-1" class="myth-panel" hidden>
                   <div class="myth-panel-content">
                     <p class="myth-real-label">Com'è davvero</p>
                     <p>In realtà l'identità digitale varia a seconda dell'operazione da svolgere: può partire da un semplice nome utente e password, ma per i servizi più delicati e per i dati sensibili richiede sistemi più complessi, come la firma digitale o il criptaggio utilizzato in strumenti quali SPID e CIE.</p>
-                    <button type="button" class="myth-close xp-btn" aria-controls="myth-panel-1">Torna al dubbio</button>
+                    <button type="button" class="myth-close ui-btn" aria-controls="myth-panel-1">Torna al dubbio</button>
                   </div>
                 </div>
               </article>
@@ -727,13 +686,13 @@
                   <div class="myth-number" aria-hidden="true">02</div>
                   <p class="myth-label">Si dice che…</p>
                   <h3>I dati personali forniti online restino soltanto all'azienda a cui li hai affidati.</h3>
-                  <button type="button" class="myth-toggle btn-disclosure xp-btn" aria-expanded="false" aria-controls="myth-panel-2">Scopri com'è davvero</button>
+                  <button type="button" class="myth-toggle btn-disclosure ui-btn" aria-expanded="false" aria-controls="myth-panel-2">Scopri com'è davvero</button>
                 </div>
                 <div id="myth-panel-2" class="myth-panel" hidden>
                   <div class="myth-panel-content">
                     <p class="myth-real-label">Com'è davvero</p>
                     <p>Non c'è sempre questa certezza: molte aziende traggono profitto dalla cessione o dallo smistamento dei dati verso aziende terze, rendendo più opaco il percorso delle informazioni e riducendo la tutela della privacy del singolo utente.</p>
-                    <button type="button" class="myth-close xp-btn" aria-controls="myth-panel-2">Torna al dubbio</button>
+                    <button type="button" class="myth-close ui-btn" aria-controls="myth-panel-2">Torna al dubbio</button>
                   </div>
                 </div>
               </article>
@@ -743,13 +702,13 @@
                   <div class="myth-number" aria-hidden="true">03</div>
                   <p class="myth-label">Si dice che…</p>
                   <h3>Online nessuno sappia davvero chi sei.</h3>
-                  <button type="button" class="myth-toggle btn-disclosure xp-btn" aria-expanded="false" aria-controls="myth-panel-3">Scopri com'è davvero</button>
+                  <button type="button" class="myth-toggle btn-disclosure ui-btn" aria-expanded="false" aria-controls="myth-panel-3">Scopri com'è davvero</button>
                 </div>
                 <div id="myth-panel-3" class="myth-panel" hidden>
                   <div class="myth-panel-content">
                     <p class="myth-real-label">Com'è davvero</p>
                     <p>Questo valeva maggiormente agli albori di internet, quando prevalevano l'anonimato e le identità fittizie; oggi, invece, piattaforme e servizi adottano sempre più spesso sistemi di identificazione e verifica che rendono l'utente riconoscibile e tracciabile.</p>
-                    <button type="button" class="myth-close xp-btn" aria-controls="myth-panel-3">Torna al dubbio</button>
+                    <button type="button" class="myth-close ui-btn" aria-controls="myth-panel-3">Torna al dubbio</button>
                   </div>
                 </div>
               </article>
@@ -761,27 +720,27 @@
     </section>
 
     <section id="takeaways" class="band band-petrol" aria-labelledby="takeaways-title">
-      <div class="xp-section-wrap">
-        <div class="xp-window xp-window-final xp-win-animate">
-          <div class="xp-window-titlebar">
-            <span class="xp-window-icon" aria-hidden="true">
+      <div class="ui-section-wrap">
+        <div class="frame frame-final win-animate">
+          <div class="frame-titlebar">
+            <span class="frame-icon" aria-hidden="true">
               <svg width="18" height="18" viewBox="0 0 24 24" preserveAspectRatio="xMidYMid meet" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M12 2L4 6v6c0 5 3.5 9.2 8 10.8 4.5-1.6 8-5.8 8-10.8V6l-8-4z"></path>
                 <path d="M9 12l2 2 4-4"></path>
               </svg>
             </span>
-            <span class="xp-window-title">Prima del prossimo clic · Riepilogo finale</span>
+            <span class="frame-title">Prima del prossimo clic · Riepilogo finale</span>
           </div>
 
-          <div class="xp-window-body">
-            <div class="xp-window-inner">
-            <div class="takeaways-lead-box xp-security-dialog xp-win-animate">
-              <svg class="xp-security-icon" width="56" height="56" viewBox="0 0 56 56" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
+          <div class="frame-body">
+            <div class="frame-inner">
+            <div class="takeaways-lead-box ui-security-dialog win-animate">
+              <svg class="ui-security-icon" width="56" height="56" viewBox="0 0 56 56" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
                 <path d="M28 5L8 13v14c0 12 8.5 21.5 20 24.5C39.5 48.5 48 39 48 27V13L28 5z" fill="#FFCC00" stroke="#5C4300" stroke-width="3" stroke-linejoin="round"></path>
                 <path d="M23 21a5 5 0 0 1 10 0c0 3.5-5 4.5-5 8" fill="none" stroke="#141414" stroke-width="3.2" stroke-linecap="round"></path>
                 <circle cx="28" cy="36" r="2.4" fill="#141414"></circle>
               </svg>
-              <div class="xp-security-copy">
+              <div class="ui-security-copy">
                 <p class="takeaways-kicker">Fermati un secondo prima del prossimo clic:</p>
                 <p class="takeaways-big-question">Ha veramente senso dare i nostri dati personali ad aziende terze in modo da venir controllati pure nella nostra vita digitale?</p>
               </div>
@@ -812,7 +771,7 @@
             </div>
 
             <div class="takeaways-footer">
-              <button type="button" id="back-to-top" class="xp-btn btn btn-back-top">Torna all'inizio ↑</button>
+              <button type="button" id="back-to-top" class="ui-btn btn btn-back-top">Torna all'inizio ↑</button>
             </div>
             </div>
           </div>
@@ -821,10 +780,10 @@
     </section>
   </main>
 
-  <footer id="site-footer" class="site-footer xp-statusbar">
+  <footer id="site-footer" class="site-footer ui-statusbar">
     <div class="container footer-inner">
-      <p class="xp-status-pane">La Chiave Digitale · Identità Digitale</p>
-      <p class="xp-status-pane build-meta">Sito di Thomas Brattico & Riccardo Di Lauro</p>
+      <p class="ui-status-pane">La Chiave Digitale · Identità Digitale</p>
+      <p class="ui-status-pane build-meta">Sito di Thomas Brattico & Riccardo Di Lauro</p>
     </div>
   </footer>
 </body>
