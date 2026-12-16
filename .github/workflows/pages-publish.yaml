@@ -27,7 +27,7 @@ jobs:
         run: test -z "$(find . -name '*.webp' -size +500k)"
 
       - name: Reduction size of HTML
-        run: npx html-minifier-terser ./identitDigitale/**/*.html --collapse-whitespace --remove-comments --output-dir ./identitDigitale
+        run: npx html-minifier-terser ./**/*.html --collapse-whitespace --remove-comments
 
       - name: Validate CSS
         run: npx csstree-validator ./identitDigitale/css/style.css
