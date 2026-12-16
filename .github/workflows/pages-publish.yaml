@@ -33,7 +33,7 @@ jobs:
             run: npx csstree-validator ./identitDigitale/css/style.css
 
           - name: Check index.html
-            run: test -f index.html
+            run: test -f ./identitDigitale/index.html
 
           - name: Check non-empty main files
             run: test -s index.html
