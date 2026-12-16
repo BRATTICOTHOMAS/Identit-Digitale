@@ -23,5 +23,5 @@ jobs:
                 echo "Tutto pulito, nessun Lorem ipsum trovato."
           - uses: actions/upload-pages-artifact@v3
             with:
-              path: .
+              path: ./identitDigitale
           - uses: actions/deploy-pages@v4
