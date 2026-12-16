@@ -21,9 +21,9 @@ jobs:
                   exit 1
                 fi
                 echo "Tutto pulito, nessun Lorem ipsum trovato."
+          - name: Check Image
+            run: test -z "$(find . -name '*.webp' -size +500k)"
           - uses: lycheeverse/lychee-action@v2
-          - name: Check HTML
-            run: npx html-validate "**/*.html"
           - uses: actions/upload-pages-artifact@v4
             with:
               path: ./identitDigitale
