@@ -12,9 +12,6 @@ jobs:
     runs-on: ubuntu-latest
     environment:
      name: Identit-Digitale
-    concurrency:
-     group: "pages"
-     cancel-in-progress: false
     steps:
           - uses: actions/checkout@v4
           - name: Check for leftover Lorem ipsum
@@ -28,6 +25,8 @@ jobs:
             run: test -z "$(find . -name '*.webp' -size +500k)"
           - name: Reduction size of HTML
             run: npx html-minifier-terser ./**/*.html --collapse-whitespace --remove-comments
+          - name: Validate CSS
+            run: npx csstree-validator ./identitDigitale/css/style.css
           - uses: lycheeverse/lychee-action@v2
           - uses: actions/upload-pages-artifact@v4
             with:
