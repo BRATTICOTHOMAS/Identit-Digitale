@@ -13,40 +13,40 @@ jobs:
     environment:
       name: Identit-Digitale
     steps:
-      - uses: actions/checkout@v4
+        - uses: actions/checkout@v4
 
-      - name: Check for leftover Lorem ipsum
-        run: |
-          if grep -rn -e "Lorem ipsum" --include="*.html" .; then
-            echo "Errore: trovato 'Lorem ipsum' in qualche file HTML!"
-            exit 1
-          fi
-          echo "Tutto pulito, nessun Lorem ipsum trovato."
-      - name: Check Image
-        run: test -z "$(find . -name '*.webp' -size +500k)"
+        - name: Check for leftover Lorem ipsum
+          run: |
+            if grep -rn -e "Lorem ipsum" --include="*.html" .; then
+              echo "Errore: trovato 'Lorem ipsum' in qualche file HTML!"
+              exit 1
+            fi
+            echo "Tutto pulito, nessun Lorem ipsum trovato."
+        - name: Check Image
+          run: test -z "$(find . -name '*.webp' -size +500k)"
 
-      - name: Reduction size of HTML
-        run: npx html-minifier-terser ./**/*.html --collapse-whitespace --remove-comments
+        - name: Reduction size of HTML
+          run: npx html-minifier-terser ./**/*.html --collapse-whitespace --remove-comments
 
-      - name: Validate CSS
-        run: npx csstree-validator ./identitDigitale/css/style.css
+        - name: Validate CSS
+          run: npx csstree-validator ./identitDigitale/css/style.css
 
-      - name: Check index.html
-        run: test -f ./identitDigitale/index.html
+        - name: Check index.html
+          run: test -f ./identitDigitale/index.html
 
-      - name: Check non-empty main files
-        run: test -s ./identitDigitale/index.html
+        - name: Check non-empty main files
+          run: test -s ./identitDigitale/index.html
 
-      - name: List files
-        run: ls -la
+        - name: List files
+          run: ls -la
 
-      - name: Check page title
-        run: grep -qi "<title>" ./identitDigitale/index.html
+        - name: Check page title
+          run: grep -qi "<title>" ./identitDigitale/index.html
 
-      - uses: lycheeverse/lychee-action@v2
+        - uses: lycheeverse/lychee-action@v2
 
-      - uses: actions/upload-pages-artifact@v4
-        with:
-          path: ./identitDigitale
+        - uses: actions/upload-pages-artifact@v4
+          with:
+            path: ./identitDigitale
 
-      - uses: actions/deploy-pages@v4
+        - uses: actions/deploy-pages@v4
