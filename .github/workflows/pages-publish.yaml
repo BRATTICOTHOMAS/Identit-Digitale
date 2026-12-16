@@ -13,9 +13,9 @@ jobs:
     environment:
      name: Identit-Digitale
     steps:
-          - uses: actions/checkout@v4
+          - uses: actions/checkout@v4 #Checkout del branch su cui si opera
 
-          - name: Check for leftover Lorem ipsum
+          - name: Check for leftover Lorem ipsum #Controllo LOREM-IPSUM
             run: |
                 if grep -rn -e "Lorem ipsum" --include="*.html" .; then
                   echo "Errore: trovato 'Lorem ipsum' in qualche file HTML!"
@@ -23,31 +23,31 @@ jobs:
                 fi
                 echo "Tutto pulito, nessun Lorem ipsum trovato."
 
-          - name: Check Image
+          - name: Check Image #CONTROLLO PESO IMMAGINI
             run: test -z "$(find . -name '*.webp' -size +500k)"
 
-          - name: Reduction size of HTML
+          - name: Reduction size of HTML #COMPRESSIONE HTML DA CARICARE
             run: npx html-minifier-terser ./**/*.html --collapse-whitespace --remove-comments
 
-          - name: Validate CSS
+          - name: Validate CSS #CONTROLLO FUNZIONAMENTO CSS
             run: npx csstree-validator ./identitDigitale/css/style.css
 
-          - name: Check index.html
+          - name: Check index.html #CONTROLLO ESISTENZA INDEX
             run: test -f ./identitDigitale/index.html
 
-          - name: Check non-empty main files
+          - name: Check non-empty main files #CONTROLLO COMPLETEZZA FILE INDEX E ANNESSI
             run: test -s ./identitDigitale/index.html
 
-          - name: List files
+          - name: List files #MOSTRA LA LISTA DEI FILE / DIR DI CUI FARE DEPLOY
             run: ls -la
 
-          - name: Check page title
+          - name: Check page title #CONTROLLA SE ESISTE IL TAG TITLE IN INDEX
             run: grep -qi "<title>" ./identitDigitale/index.html
 
-          - uses: lycheeverse/lychee-action@v2
+          - uses: lycheeverse/lychee-action@v2 #CONTROLLO DEGLI URL
 
-          - uses: actions/upload-pages-artifact@v4
+          - uses: actions/upload-pages-artifact@v4 #UPLOAD DEI FILE
             with:
               path: ./identitDigitale
 
-          - uses: actions/deploy-pages@v4
+          - uses: actions/deploy-pages@v4 #DEPLOY SU GITHUB-PAGES
