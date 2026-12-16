@@ -21,7 +21,7 @@ jobs:
                   exit 1
                 fi
                 echo "Tutto pulito, nessun Lorem ipsum trovato."
-          - uses: actions/upload-pages-artifact@v3
+          - uses: actions/upload-pages-artifact@v4
             with:
               path: ./identitDigitale
           - uses: actions/deploy-pages@v4
