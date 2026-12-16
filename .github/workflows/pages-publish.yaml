@@ -24,7 +24,7 @@ jobs:
           - name: Check Image
             run: test -z "$(find . -name '*.webp' -size +500k)"
           - name: Reduction size of HTML
-            run: npx html-minifier-terser index.html --collapse-whitespace --remove-comments
+            run: npx html-minifier-terser *.html --collapse-whitespace --remove-comments
           - uses: lycheeverse/lychee-action@v2
           - uses: actions/upload-pages-artifact@v4
             with:
