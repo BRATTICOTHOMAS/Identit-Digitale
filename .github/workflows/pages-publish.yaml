@@ -11,8 +11,8 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     environment:
-      name: github-pages
-    steps:
+      name: Identit-Digitale
+steps:
       - uses: actions/checkout@v4
       - name: Check for leftover Lorem ipsum
         run: |
