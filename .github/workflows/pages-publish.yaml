@@ -14,7 +14,13 @@ jobs:
       name: github-pages
     steps:
       - uses: actions/checkout@v4
-      - uses: ! grep -rn -e "Lorem ipsum" --include=*.html .
+      - name: Check for leftover Lorem ipsum
+        run: |
+            if grep -rn -e "Lorem ipsum" --include="*.html" .; then
+              echo "Errore: trovato 'Lorem ipsum' in qualche file HTML!"
+              exit 1
+            fi
+            echo "Tutto pulito, nessun Lorem ipsum trovato."
       - uses: actions/upload-pages-artifact@v3
         with:
           path: .
