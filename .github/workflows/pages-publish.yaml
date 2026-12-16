@@ -41,6 +41,9 @@ jobs:
           - name: List files
             run: ls -la
 
+          - name: Accessibility Test
+            run: npx pa11y-ci
+
           - uses: lycheeverse/lychee-action@v2
 
           - uses: actions/upload-pages-artifact@v4
