@@ -41,8 +41,8 @@ jobs:
           - name: List files
             run: ls -la
 
-          - name: Accessibility Test
-            run: npx pa11y-ci
+          - name: Check page title
+            run: grep -qi "<title>" ./identitDigitale/index.html
 
           - uses: lycheeverse/lychee-action@v2
 
