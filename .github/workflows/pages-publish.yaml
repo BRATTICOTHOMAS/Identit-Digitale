@@ -23,6 +23,8 @@ jobs:
                 echo "Tutto pulito, nessun Lorem ipsum trovato."
           - name: Check Image
             run: test -z "$(find . -name '*.webp' -size +500k)"
+          - name: Reduction size of HTML
+            run: npx html-minifier-terser con --collapse-whitespace --remove-comments
           - uses: lycheeverse/lychee-action@v2
           - uses: actions/upload-pages-artifact@v4
             with:
